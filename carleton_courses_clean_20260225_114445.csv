@@ -1,0 +1,147 @@
+course_code,title,schedule,building,room,location,start_time,end_time,days,section
+COMP 1005,Introduc to Computer Science I,Lecture,Azrieli Theatre,101,Azrieli Theatre 101,08:35,09:55,Mon Wed,A
+COMP 1005,Introduc to Computer Science I,Lecture,Azrieli Theatre,101,Azrieli Theatre 101,08:35,09:55,Mon Wed,A
+COMP 1005,Introduc to Computer Science I,Tutorial,Tory Building,202,Tory Building 202,13:05,14:25,Mon,A1
+COMP 1005,Introduc to Computer Science I,Tutorial,Tory Building,447,Tory Building 447,13:05,14:25,Fri,A2
+COMP 1005,Introduc to Computer Science I,Tutorial,Loeb Building,A720,Loeb Building A720,14:35,15:55,Wed,A3
+COMP 1005,Introduc to Computer Science I,Lecture,Tory Building,340,Tory Building 340,11:35,12:55,Tue Thu,B
+COMP 1005,Introduc to Computer Science I,Tutorial,Herzberg Laboratories,4155,Herzberg Laboratories 4155,16:05,17:25,Tue,B1
+COMP 1005,Introduc to Computer Science I,Tutorial,Herzberg Laboratories,4155,Herzberg Laboratories 4155,16:05,17:25,Mon,B2
+COMP 1006,Introdu to Computer Science II,Lecture,Nicol Building,4010,Nicol Building 4010,16:05,17:25,Wed Fri,A
+COMP 1006,Introdu to Computer Science II,Tutorial,Nicol Building,4030,Nicol Building 4030,11:35,12:55,Mon,A1
+COMP 1006,Introdu to Computer Science II,Tutorial,Nicol Building,4030,Nicol Building 4030,13:05,14:25,Mon,A2
+COMP 1006,Introdu to Computer Science II,Tutorial,Nicol Building,4020,Nicol Building 4020,16:05,17:25,Mon,A3
+COMP 1006,Introdu to Computer Science II,Lecture,Azrieli Theatre,102,Azrieli Theatre 102,08:35,09:55,Wed Fri,B
+COMP 1006,Introdu to Computer Science II,Tutorial,Nicol Building,4030,Nicol Building 4030,10:05,11:25,Wed,B1
+COMP 1006,Introdu to Computer Science II,Tutorial,Nicol Building,4030,Nicol Building 4030,11:35,12:55,Wed,B2
+COMP 1006,Introdu to Computer Science II,Tutorial,Nicol Building,4050,Nicol Building 4050,13:05,14:25,Wed,B3
+COMP 1006,Introdu to Computer Science II,Lecture,Azrieli Theatre,101,Azrieli Theatre 101,14:35,15:55,Wed Fri,D
+COMP 1006,Introdu to Computer Science II,Tutorial,Southam Hall,304,Southam Hall 304,13:05,14:25,Thu,D1
+COMP 1006,Introdu to Computer Science II,Tutorial,Tory Building,447,Tory Building 447,19:35,20:55,Thu,D2
+COMP 1006,Introdu to Computer Science II,Tutorial,Tory Building,447,Tory Building 447,18:05,19:25,Thu,D3
+COMP 1006,Introdu to Computer Science II,Lecture,Minto Centre,5050,Minto Centre 5050,10:05,11:25,Tue Thu,E
+COMP 1006,Introdu to Computer Science II,Tutorial,Southam Hall,520,Southam Hall 520,13:05,14:25,Wed,E1
+COMP 1006,Introdu to Computer Science II,Tutorial,St. Patrick's Building,303,St. Patrick's Building 303,18:05,19:25,Tue,E2
+COMP 1006,Introdu to Computer Science II,Tutorial,Loeb Building,A720,Loeb Building A720,18:05,19:25,Wed,E3
+COMP 1405,Intro to Computer Science I,Lecture,Azrieli Theatre,101,Azrieli Theatre 101,08:35,09:55,Mon Wed,A
+COMP 1405,Intro to Computer Science I,Tutorial,Tory Building,202,Tory Building 202,13:05,14:25,Mon,A1
+COMP 1405,Intro to Computer Science I,Tutorial,Tory Building,447,Tory Building 447,13:05,14:25,Fri,A2
+COMP 1405,Intro to Computer Science I,Tutorial,Loeb Building,A720,Loeb Building A720,14:35,15:55,Wed,A3
+COMP 1405,Intro to Computer Science I,Lecture,Tory Building,340,Tory Building 340,11:35,12:55,Tue Thu,B
+COMP 1405,Intro to Computer Science I,Tutorial,Herzberg Laboratories,4155,Herzberg Laboratories 4155,16:05,17:25,Tue,B1
+COMP 1405,Intro to Computer Science I,Tutorial,Herzberg Laboratories,4155,Herzberg Laboratories 4155,16:05,17:25,Mon,B2
+COMP 1406,Intro to Computer Science II,Lecture,Nicol Building,4010,Nicol Building 4010,16:05,17:25,Wed Fri,A
+COMP 1406,Intro to Computer Science II,Tutorial,Nicol Building,4030,Nicol Building 4030,11:35,12:55,Mon,A1
+COMP 1406,Intro to Computer Science II,Tutorial,Nicol Building,4030,Nicol Building 4030,13:05,14:25,Mon,A2
+COMP 1406,Intro to Computer Science II,Tutorial,Nicol Building,4020,Nicol Building 4020,16:05,17:25,Mon,A3
+COMP 1406,Intro to Computer Science II,Lecture,Azrieli Theatre,102,Azrieli Theatre 102,08:35,09:55,Wed Fri,B
+COMP 1406,Intro to Computer Science II,Tutorial,Nicol Building,4030,Nicol Building 4030,10:05,11:25,Wed,B1
+COMP 1406,Intro to Computer Science II,Tutorial,Nicol Building,4030,Nicol Building 4030,11:35,12:55,Wed,B2
+COMP 1406,Intro to Computer Science II,Tutorial,Nicol Building,4050,Nicol Building 4050,13:05,14:25,Wed,B3
+COMP 1406,Intro to Computer Science II,Lecture,Azrieli Theatre,101,Azrieli Theatre 101,14:35,15:55,Wed Fri,D
+COMP 1406,Intro to Computer Science II,Tutorial,Southam Hall,304,Southam Hall 304,13:05,14:25,Thu,D1
+COMP 1406,Intro to Computer Science II,Tutorial,Tory Building,447,Tory Building 447,19:35,20:55,Thu,D2
+COMP 1406,Intro to Computer Science II,Tutorial,Tory Building,447,Tory Building 447,18:05,19:25,Thu,D3
+COMP 1406,Intro to Computer Science II,Lecture,Minto Centre,5050,Minto Centre 5050,10:05,11:25,Tue Thu,E
+COMP 1406,Intro to Computer Science II,Tutorial,Southam Hall,520,Southam Hall 520,13:05,14:25,Wed,E1
+COMP 1406,Intro to Computer Science II,Tutorial,St. Patrick's Building,303,St. Patrick's Building 303,18:05,19:25,Tue,E2
+COMP 1406,Intro to Computer Science II,Tutorial,Loeb Building,A720,Loeb Building A720,18:05,19:25,Wed,E3
+COMP 1501,Intro to Computer Game Design,Lecture,Tory Building,446,Tory Building 446,10:05,11:25,Mon Wed,A
+COMP 1501,Intro to Computer Game Design,Tutorial,Herzberg Laboratories,5151,Herzberg Laboratories 5151,11:35,12:55,Mon,A1
+COMP 1501,Intro to Computer Game Design,Tutorial,Herzberg Laboratories,5151,Herzberg Laboratories 5151,14:35,15:55,Mon,A2
+COMP 1501,Intro to Computer Game Design,Tutorial,Herzberg Laboratories,5151,Herzberg Laboratories 5151,13:05,14:25,Mon,A3
+COMP 1805,Discrete Structures I,Lecture,Nicol Building,3020,Nicol Building 3020,11:35,12:55,Wed Fri,A
+COMP 1805,Discrete Structures I,Tutorial,St. Patrick's Building,303,St. Patrick's Building 303,16:35,17:25,Fri,A1
+COMP 1805,Discrete Structures I,Tutorial,St. Patrick's Building,303,St. Patrick's Building 303,14:35,15:25,Wed,A2
+COMP 1805,Discrete Structures I,Lecture,Loeb Building,C164,Loeb Building C164,16:05,17:25,Tue Thu,B
+COMP 1805,Discrete Structures I,Tutorial,St. Patrick's Building,303,St. Patrick's Building 303,09:35,10:25,Mon,B1
+COMP 1805,Discrete Structures I,Tutorial,St. Patrick's Building,303,St. Patrick's Building 303,13:35,14:25,Tue,B2
+COMP 1805,Discrete Structures I,Lecture,ON,LINE,ON LINE,,,,C
+COMP 1805,Discrete Structures I,Tutorial,Tory Building,446,Tory Building 446,13:35,14:25,Fri,C1
+COMP 1805,Discrete Structures I,Tutorial,St. Patrick's Building,303,St. Patrick's Building 303,08:35,09:25,Thu,C2
+COMP 2108,Applied Crypto and Authentic,Lecture,Tory Building,360,Tory Building 360,10:05,11:25,Tue Thu,A
+COMP 2109,Intro to Security and Privacy,Lecture,Tory Building,238,Tory Building 238,13:05,14:25,Tue Thu,A
+COMP 2401,Intro to Systems Programming,Lecture,Mackenzie Building,4499,Mackenzie Building 4499,13:05,14:25,Mon Wed,A
+COMP 2401,Intro to Systems Programming,Tutorial,Herzberg Laboratories,4155,Herzberg Laboratories 4155,14:35,15:55,Mon,A1
+COMP 2401,Intro to Systems Programming,Tutorial,Herzberg Laboratories,4155,Herzberg Laboratories 4155,11:35,12:55,Fri,A2
+COMP 2401,Intro to Systems Programming,Lecture,ON,LINE,ON LINE,14:35,15:55,Mon Wed,B
+COMP 2401,Intro to Systems Programming,Tutorial,ON,LINE,ON LINE,,,,B1
+COMP 2401,Intro to Systems Programming,Tutorial,ON,LINE,ON LINE,,,,B2
+COMP 2402,Abstract Data Types & Algorithms,Lecture,Minto Centre,5050,Minto Centre 5050,16:05,17:25,Tue Thu,A
+COMP 2402,Abstract Data Types & Algorithms,Lecture,Nicol Building,3020,Nicol Building 3020,13:05,14:25,Tue Thu,B
+COMP 2404,Intro to Software Engineering,Lecture,Southam Hall,THB,Southam Hall THB,08:35,09:55,Tue Thu,A
+COMP 2404,Intro to Software Engineering,Tutorial,Tory Building,446,Tory Building 446,08:35,09:55,Wed,A1
+COMP 2404,Intro to Software Engineering,Tutorial,Tory Building,340,Tory Building 340,18:05,19:25,Tue,A2
+COMP 2404,Intro to Software Engineering,Tutorial,Tory Building,240,Tory Building 240,16:05,17:25,Tue,A3
+COMP 2404,Intro to Software Engineering,Lecture,Minto Centre,2000,Minto Centre 2000,08:35,09:55,Mon Wed,B
+COMP 2404,Intro to Software Engineering,Tutorial,Tory Building,238,Tory Building 238,08:35,09:55,Tue,B1
+COMP 2404,Intro to Software Engineering,Tutorial,Tory Building,238,Tory Building 238,18:05,19:25,Thu,B2
+COMP 2404,Intro to Software Engineering,Tutorial,Tory Building,447,Tory Building 447,10:05,11:25,Fri,B3
+COMP 2404,Intro to Software Engineering,Lecture,Nideyinàn  (former UC),231,Nideyinàn  (former UC) 231,10:05,11:25,Mon Wed,C
+COMP 2404,Intro to Software Engineering,Tutorial,Tory Building,238,Tory Building 238,10:05,11:25,Fri,C1
+COMP 2404,Intro to Software Engineering,Tutorial,Tory Building,447,Tory Building 447,18:05,19:25,Tue,C2
+COMP 2404,Intro to Software Engineering,Tutorial,St. Patrick's Building,303,St. Patrick's Building 303,14:35,15:55,Mon,C3
+COMP 2406,Fundamentals Web Applications,Lecture,Azrieli Theatre,101,Azrieli Theatre 101,14:35,15:55,Tue Thu,A
+COMP 2406,Fundamentals Web Applications,Tutorial,Tory Building,447,Tory Building 447,11:35,12:55,Fri,A1
+COMP 2406,Fundamentals Web Applications,Tutorial,Tory Building,342,Tory Building 342,19:35,20:55,Thu,A2
+COMP 2406,Fundamentals Web Applications,Tutorial,Tory Building,340,Tory Building 340,10:05,11:25,Mon,A3
+COMP 2406,Fundamentals Web Applications,Lecture,Minto Centre,2000,Minto Centre 2000,16:05,17:25,Mon Wed,B
+COMP 2406,Fundamentals Web Applications,Tutorial,Tory Building,240,Tory Building 240,16:05,17:25,Thu,B1
+COMP 2406,Fundamentals Web Applications,Tutorial,Tory Building,240,Tory Building 240,18:05,19:25,Wed,B2
+COMP 2406,Fundamentals Web Applications,Tutorial,Tory Building,238,Tory Building 238,10:05,11:25,Tue,B3
+COMP 2501,Compter Game Design & Develop,Lecture,Mackenzie Building,4499,Mackenzie Building 4499,10:05,11:25,Tue Thu,A
+COMP 2501,Compter Game Design & Develop,Tutorial,Herzberg Laboratories,5151,Herzberg Laboratories 5151,08:35,09:55,Wed,A1
+COMP 2501,Compter Game Design & Develop,Tutorial,Herzberg Laboratories,5151,Herzberg Laboratories 5151,08:35,09:55,Tue,A2
+COMP 2501,Compter Game Design & Develop,Tutorial,Herzberg Laboratories,5151,Herzberg Laboratories 5151,10:05,11:25,Mon,A3
+COMP 2804,Discrete Structures II,Lecture,Minto Centre,2000,Minto Centre 2000,17:35,18:55,Mon Wed,A
+COMP 2804,Discrete Structures II,Lecture,Health Science Building,1301,Health Science Building 1301,11:35,12:55,Mon Wed,B
+COMP 3000,Operating Systems,Lecture,Tory Building,360,Tory Building 360,13:05,14:25,Mon Wed,A
+COMP 3000,Operating Systems,Tutorial,Tory Building,238,Tory Building 238,08:35,09:55,Fri,A1
+COMP 3000,Operating Systems,Tutorial,St. Patrick's Building,303,St. Patrick's Building 303,18:05,19:25,Thu,A2
+COMP 3000,Operating Systems,Tutorial,Southam Hall,624,Southam Hall 624,14:35,15:55,Fri,A3
+COMP 3000,Operating Systems,Lecture,Nicol Building,4010,Nicol Building 4010,08:35,09:55,Mon Wed,B
+COMP 3000,Operating Systems,Tutorial,Nicol Building,3030,Nicol Building 3030,10:05,11:25,Wed,B1
+COMP 3000,Operating Systems,Tutorial,Nicol Building,3020,Nicol Building 3020,18:05,19:25,Tue,B2
+COMP 3000,Operating Systems,Tutorial,Southam Hall,304,Southam Hall 304,10:05,11:25,Mon,B3
+COMP 3000,Operating Systems,Lecture,Azrieli Theatre,101,Azrieli Theatre 101,10:05,11:25,Tue Thu,C
+COMP 3000,Operating Systems,Tutorial,Nideyinàn  (former UC),282,Nideyinàn  (former UC) 282,08:35,09:55,Tue,C1
+COMP 3000,Operating Systems,Tutorial,Southam Hall,304,Southam Hall 304,18:05,19:25,Mon,C2
+COMP 3000,Operating Systems,Tutorial,Southam Hall,304,Southam Hall 304,08:35,09:55,Fri,C3
+COMP 3002,Compiler Construction,Lecture,Tory Building,202,Tory Building 202,18:05,20:55,Tue,A
+COMP 3004,Object-Oriented Software Engin,Lecture,Nicol Building,4010,Nicol Building 4010,11:35,12:55,Wed Fri,A
+COMP 3004,Object-Oriented Software Engin,Lecture,Health Science Building,1301,Health Science Building 1301,14:35,15:55,Mon Wed,B
+COMP 3005,Database Management Systems,Lecture,ON,LINE,ON LINE,13:05,14:25,Wed Fri,A
+COMP 3005,Database Management Systems,Lecture,ON,LINE,ON LINE,11:35,12:55,Tue Thu,B
+COMP 3007,Programming Paradigms,Lecture,Nideyinàn  (former UC),231,Nideyinàn  (former UC) 231,10:05,11:25,Tue Thu,A
+COMP 3007,Programming Paradigms,Lecture,Tory Building,360,Tory Building 360,13:05,14:25,Tue Thu,B
+COMP 3007,Programming Paradigms,Lecture,Nicol Building,4010,Nicol Building 4010,10:05,11:25,Mon Wed,C
+COMP 3008,Human-Computer Interaction,Lecture,Richcraft Hall,2200,Richcraft Hall 2200,14:35,15:55,Tue Thu,A
+COMP 3203,Principles of Computer Network,Lecture,Azrieli Theatre,101,Azrieli Theatre 101,08:35,09:55,Tue Thu,A
+COMP 3203,Principles of Computer Network,Tutorial,Minto Centre,5050,Minto Centre 5050,08:35,09:55,Fri,A1
+COMP 3308,Bioinformatics,Lecture,Mackenzie Building,3165,Mackenzie Building 3165,12:35,14:25,Tue,A
+COMP 3308,Bioinformatics,Other,Southam Hall,509,Southam Hall 509,08:35,11:25,Fri,A01
+COMP 3804,Design & Analy of Algorithms I,Lecture,Richcraft Hall,2200,Richcraft Hall 2200,08:35,09:55,Tue Thu,A
+COMP 3804,Design & Analy of Algorithms I,Tutorial,Nideyinàn  (former UC),231,Nideyinàn  (former UC) 231,17:35,18:55,Wed,A1
+COMP 3804,Design & Analy of Algorithms I,Lecture,Southam Hall,THB,Southam Hall THB,16:05,17:25,Mon Wed,B
+COMP 3804,Design & Analy of Algorithms I,Tutorial,Azrieli Theatre,301,Azrieli Theatre 301,17:35,18:55,Wed,B1
+COMP 4107,Neural Networks,Lecture,Minto Centre,5050,Minto Centre 5050,08:35,09:55,Mon Wed,B
+COMP 4108,Computer Systems Security,Lecture,Mackenzie Building,3275,Mackenzie Building 3275,14:35,15:55,Mon Wed,B
+COMP 4203,Wireless Networks & Security,Lecture,Tory Building,447,Tory Building 447,16:05,17:25,Mon Wed,A
+COMP 4501,Real-Time Games,Lecture,Southam Hall,413,Southam Hall 413,13:05,14:25,Tue Thu,A
+COMP 4601,Mobile Multimedia,Lecture,Nideyinàn  (former UC),231,Nideyinàn  (former UC) 231,11:35,13:25,Mon Wed,A
+COMP 4602,Social Networking,Lecture,Southam Hall,304,Southam Hall 304,14:35,16:25,Tue Thu,A
+COMP 4900,Gen AI and Lrg Language Models,Lecture,St. Patrick's Building,100,St. Patrick's Building 100,16:05,17:25,Tue Thu,A
+COMP 4900,Detail Augmentation & Synth,Lecture,Southam Hall,515,Southam Hall 515,18:05,19:25,Tue Thu,C
+COMP 4900,Real-Time Operating Systems,Lecture,Loeb Building,C164,Loeb Building C164,08:35,09:55,Tue Thu,E
+COMP 4900,Graph Analytics,Lecture,Loeb Building,C264,Loeb Building C264,10:05,11:25,Tue Thu,H
+COMP 4900,Eye Tracking in HCI,Other,Southam Hall,515,Southam Hall 515,10:05,11:25,Mon Wed,J
+COMP 4900,Data Science Seminar,Laboratory,ON,LINE,ON LINE,11:35,14:25,Tue,W
+COMP 5407,Authentication & Software Sec,Lecture,Nideyinàn  (former UC),280,Nideyinàn  (former UC) 280,11:35,12:55,Mon Wed,W
+COMP 5801,Gen AI and Lrg Language Models,Lecture,St. Patrick's Building,100,St. Patrick's Building 100,16:05,17:25,Tue Thu,H
+COMP 5801,Intro Reinforcement Learning,Other,Southam Hall,318,Southam Hall 318,08:35,09:55,Tue Thu,W
+COMP 5900,Software for Mobile Networks,Other,Southam Hall,518,Southam Hall 518,11:35,12:55,Tue Thu,A
+COMP 5900,Graphic Analytics,Lecture,Loeb Building,C264,Loeb Building C264,10:05,11:25,Tue Thu,B
+COMP 5900,Social Networking,Lecture,Southam Hall,304,Southam Hall 304,14:35,16:25,Tue Thu,C
+COMP 5900,Eye Tracking in HCI,Seminar,Southam Hall,515,Southam Hall 515,10:05,11:25,Mon Wed,D
+COMP 5900,5G Networks,Other,Tory Building,447,Tory Building 447,08:35,09:55,Wed Fri,E
+COMP 5900,Detail Augmentation & Synth,Other,Southam Hall,515,Southam Hall 515,18:05,19:25,Tue Thu,I

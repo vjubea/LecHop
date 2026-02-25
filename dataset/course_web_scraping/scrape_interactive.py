@@ -30,7 +30,7 @@ def extract_course_data(html_content):
     time_pattern = re.compile(r'Time:\s*(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})', re.IGNORECASE)
 
     # Pattern to match "Building: <name> Room: <number>"
-    building_pattern = re.compile(r'Building:\s*([^R]+?)\s*Room:\s*(\S+)', re.IGNORECASE)
+    building_pattern = re.compile(r'Building:\s*(.+?)\s*Room:\s*(\S+)', re.IGNORECASE)
 
     # Pattern to match days (e.g., "Days: Tue Thu" or "Days: Wed Fri")
     days_pattern = re.compile(r'Days:\s*([A-Za-z\s]+?)\s*Time:', re.IGNORECASE)
@@ -41,6 +41,8 @@ def extract_course_data(html_content):
 
     current_course = None
     current_section = None
+    current_title = None
+    current_schedule = None
 
     # Process each row
     for row in rows:
@@ -54,14 +56,28 @@ def extract_course_data(html_content):
             # Check if this row contains a course code (not in a section info line)
             # We want to find course codes that are in links or table cells, not in text descriptions
             cells = row.find_all('td')
-            for cell in cells:
+            for i, cell in enumerate(cells):
                 cell_text = cell.get_text(strip=True)
                 if course_code_pattern.match(cell_text):
                     # This is a course code cell
                     current_course = f"{course_match.group(1)} {course_match.group(2)}"
                     # Try to find section in the same row
-                    if len(cells) > 1:
-                        current_section = cells[1].get_text(strip=True) if len(cells) > 1 else ''
+                    if i + 1 < len(cells):
+                        current_section = cells[i + 1].get_text(strip=True)
+                    else:
+                        current_section = ''
+                        
+                    # Try to find title in the same row
+                    if i + 2 < len(cells):
+                        current_title = cells[i + 2].get_text(strip=True)
+                    else:
+                        current_title = ''
+                        
+                    # Try to find schedule type (Lecture, Tutorial, etc.) in the same row
+                    if i + 4 < len(cells):
+                        current_schedule = cells[i + 4].get_text(strip=True)
+                    else:
+                        current_schedule = ''
                     break
 
         # Look for "Meeting Date:" which indicates course details
@@ -70,6 +86,8 @@ def extract_course_data(html_content):
             course_info = {
                 'course_code': current_course,
                 'section': current_section,
+                'title': current_title,
+                'schedule': current_schedule,
                 'building': '',
                 'room': '',
                 'location': '',
@@ -99,7 +117,7 @@ def extract_course_data(html_content):
             # Only add if we have at least some schedule information
             if course_info['start_time'] or course_info['building']:
                 courses.append(course_info)
-                print(f"Found: {course_info['course_code']} {course_info['section']} - {course_info['location']} - {course_info['start_time']}-{course_info['end_time']} - {course_info['days']}")
+                print(f"Found: {course_info['course_code']} {course_info['section']} ({course_info['schedule']}) - {course_info['title']} - {course_info['location']} - {course_info['start_time']}-{course_info['end_time']} - {course_info['days']}")
 
     return courses
 
@@ -159,7 +177,7 @@ def main():
             
             # Show first few courses
             print("\nFirst 10 courses:")
-            display_cols = ['course_code', 'building', 'room', 'start_time', 'end_time', 'days']
+            display_cols = ['course_code', 'title', 'schedule', 'building', 'room', 'start_time', 'end_time', 'days']
             available_cols = [col for col in display_cols if col in df.columns]
             print(df[available_cols].head(10).to_string())
 
@@ -170,7 +188,7 @@ def main():
             print(f"\n✓ Saved to: {csv_filename}")
 
             # Also save a clean version without raw_data
-            clean_cols = ['course_code', 'building', 'room', 'location', 'start_time', 'end_time', 'days', 'section']
+            clean_cols = ['course_code', 'title', 'schedule', 'building', 'room', 'location', 'start_time', 'end_time', 'days', 'section']
             clean_cols = [col for col in clean_cols if col in df.columns]
             clean_df = df[clean_cols]
             clean_filename = f'carleton_courses_clean_{timestamp}.csv'
