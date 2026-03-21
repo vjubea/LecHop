@@ -5,7 +5,7 @@ import torch
 # 1. PATH CONFIGURATION
 # ==========================================
 ROOT_DIR = "."
-DATA_DIR = os.path.join(ROOT_DIR, "data", "campus_images")
+DATA_DIR = os.path.join(ROOT_DIR, "data", "campus_images_top4")
 MODEL_DIR = os.path.join(ROOT_DIR, "models")
 
 # Ensure the models directory exists immediately

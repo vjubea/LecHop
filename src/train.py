@@ -13,7 +13,7 @@ from inference import display_final_results
 from config import BATCH_SIZE, CLASS_NAMES, MODEL_DIR, RANDOM_SEED, DEVICE
 
 # --- 1. CORE TRAINING ENGINE ---
-def train_model(model, train_loader, val_loader, criterion, optimizer, scheduler, save_path, num_epochs=25):
+def train_model(model, train_loader, val_loader, train_clean_loader, criterion, optimizer, scheduler, save_path, num_epochs=25):
     """
     Enhanced training loop with unique save paths and proper weight reloading.
     """
@@ -23,16 +23,19 @@ def train_model(model, train_loader, val_loader, criterion, optimizer, scheduler
     scaler = GradScaler(device_type) if is_cuda else None
     
     best_acc = 0.0
-    history = {'train_loss': [], 'train_acc': [], 'val_loss': [], 'val_acc': []}
+    history = {'train_loss': [], 'train_acc': [], 'val_loss': [], 'val_acc': [], 'train_clean_loss': [], 'train_clean_acc': []}
 
     for epoch in range(num_epochs):
-        for phase in ['train', 'val']:
+        for phase in ['train', 'val', 'train_clean']:
             if phase == 'train':
                 model.train()
                 dataloader = train_loader
-            else:
+            elif phase == 'val':
                 model.eval()
                 dataloader = val_loader
+            else:
+                model.eval()
+                dataloader = train_clean_loader
 
             running_loss = 0.0
             running_corrects = 0
@@ -71,20 +74,24 @@ def train_model(model, train_loader, val_loader, criterion, optimizer, scheduler
             if phase == 'train':
                 history['train_loss'].append(epoch_loss)
                 history['train_acc'].append(epoch_acc.item())
-            else:
+            elif phase == 'val':
                 history['val_loss'].append(epoch_loss)
                 history['val_acc'].append(epoch_acc.item())
-
-                # Step the scheduler based on validation loss
                 scheduler.step(epoch_loss)
+            elif phase == 'train_clean':
+                history['train_clean_loss'].append(epoch_loss)
+                history['train_clean_acc'].append(epoch_acc.item())
 
-                # Save unique weights for this specific fold
-                if epoch_acc > best_acc:
-                    best_acc = epoch_acc.item() # Ensure it's a scalar
-                    torch.save(model.state_dict(), save_path)
-                    print(f"Epoch {epoch+1}/{num_epochs}: *New best accuracy: {best_acc:.4f} saved to {save_path}")
-                    print(f"  Train -> Loss: {history['train_loss'][-1]:.4f} | Acc: {history['train_acc'][-1]:.4f}")
-                    print(f"  Val   -> Loss: {history['val_loss'][-1]:.4f} | Acc: {history['val_acc'][-1]:.4f}") 
+        val_acc = history['val_acc'][-1]
+        print(f"Epoch {epoch+1}/{num_epochs}:")
+        print(f"  Train (Augmented) -> Loss: {history['train_loss'][-1]:.4f} | Acc: {history['train_acc'][-1]:.4f}")
+        print(f"  Train (Clean)     -> Loss: {history['train_clean_loss'][-1]:.4f} | Acc: {history['train_clean_acc'][-1]:.4f}")
+        print(f"  Val (Clean)       -> Loss: {history['val_loss'][-1]:.4f} | Acc: {val_acc:.4f}") 
+
+        if val_acc > best_acc:
+            best_acc = val_acc
+            torch.save(model.state_dict(), save_path)
+            print(f"  [*] New best accuracy: {best_acc:.4f} saved to {save_path}")
 
     # POINT 3 FIX: Load the best state found during THIS specific fold before returning
     model.load_state_dict(torch.load(save_path, map_location=DEVICE))
@@ -138,6 +145,7 @@ def cross_validate_with_test(full_dataset, train_ts, val_ts, model_fn, num_epoch
         # 2. APPLY TRANSFORM WRAPPERS
         # Train gets the 'heavy' augmentation; Val/Test stay clean
         train_data = ApplyTransform(Subset(full_dataset, train_ids), transform=train_ts)
+        train_clean_data = ApplyTransform(Subset(full_dataset, train_ids), transform=val_ts)
         val_data = ApplyTransform(Subset(full_dataset, val_ids), transform=val_ts)
         test_data = ApplyTransform(Subset(full_dataset, test_ids), transform=val_ts)
 
@@ -146,6 +154,7 @@ def cross_validate_with_test(full_dataset, train_ts, val_ts, model_fn, num_epoch
 
         # 4. CREATE LOADERS
         train_loader = DataLoader(train_data, batch_size=BATCH_SIZE, sampler=sampler, num_workers=2)
+        train_clean_loader = DataLoader(train_clean_data, batch_size=BATCH_SIZE, shuffle=False, num_workers=2)
         val_loader = DataLoader(val_data, batch_size=BATCH_SIZE, shuffle=False, num_workers=2)
         test_loader = DataLoader(test_data, batch_size=BATCH_SIZE, shuffle=False, num_workers=2)
 
@@ -160,9 +169,8 @@ def cross_validate_with_test(full_dataset, train_ts, val_ts, model_fn, num_epoch
         full_save_path = os.path.join(MODEL_DIR, save_filename)
         
         model, history = train_model(
-            model, train_loader, val_loader, criterion, 
-            optimizer, scheduler, num_epochs=num_epochs,
-            save_path=full_save_path
+            model, train_loader, val_loader, train_clean_loader, criterion, 
+            optimizer, scheduler, save_path=full_save_path, num_epochs=num_epochs
         )
         val_accuracies.append(max(history['val_acc']))
 
@@ -176,7 +184,7 @@ def cross_validate_with_test(full_dataset, train_ts, val_ts, model_fn, num_epoch
         print(f"Fold {fold+1} Test Acc: {fold_test_acc:.4f}")
         
         print(f"🧹 Cleaning up Fold {fold+1} memory...")
-        del model, optimizer, scheduler, train_loader, val_loader, test_loader
+        del model, optimizer, scheduler, train_loader, train_clean_loader, val_loader, test_loader
         gc.collect()            # Python garbage collection
         torch.cuda.empty_cache() # Clear PyTorch's reserved VRAM
 

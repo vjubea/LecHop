@@ -23,6 +23,6 @@ if __name__ == "__main__":
         train_ts=train_ts,
         val_ts=val_ts,
         model_fn=model_factory,
-        num_epochs=15, # K-Fold takes longer, so 15-20 epochs per fold is usually plenty
+        num_epochs=3, # K-Fold takes longer, so 15-20 epochs per fold is usually plenty
         k_folds=K_FOLDS
     )

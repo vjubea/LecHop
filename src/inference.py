@@ -35,6 +35,8 @@ def display_final_results(val_accuracies, test_accuracies, all_labels, all_preds
     plt.title("Aggregate Confusion Matrix (Overall Project Performance)")
     plt.ylabel("Actual Building")
     plt.xlabel("Predicted Building")
+    plt.savefig("confusion_matrix.png", bbox_inches='tight')
+    print("✅ Confusion matrix saved to confusion_matrix.png")
     plt.show()
 
     # 3. Detailed Report
