@@ -16,7 +16,7 @@ if __name__ == "__main__":
 
     # 3. Run the Master Strategy
     # This will handle Train, Val, Test, Stats, and Confusion Matrices for all 5 folds.
-    print(f"--- Starting Carleton Building Recognition Training (400 Image Goal) ---")
+    print(f"--- Starting Carleton Building Recognition Training ({len(full_dataset)} Image Total) ---")
     
     cross_validate_with_test(
         full_dataset=full_dataset,
