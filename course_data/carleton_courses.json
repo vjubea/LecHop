@@ -1,0 +1,1846 @@
+[
+  {
+    "course_code": "COMP 1005",
+    "title": "Introduc to Computer Science I",
+    "sections": [
+      {
+        "section_id": "A",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Azrieli Theatre",
+          "room": "101",
+          "location": "Azrieli Theatre 101",
+          "start_time": "08:35",
+          "end_time": "09:55",
+          "days": "Mon Wed"
+        },
+        "subsections": [
+          {
+            "section_id": "A1",
+            "schedule_type": "Tutorial",
+            "building": "Tory Building",
+            "room": "202",
+            "location": "Tory Building 202",
+            "start_time": "13:05",
+            "end_time": "14:25",
+            "days": "Mon"
+          },
+          {
+            "section_id": "A2",
+            "schedule_type": "Tutorial",
+            "building": "Tory Building",
+            "room": "447",
+            "location": "Tory Building 447",
+            "start_time": "13:05",
+            "end_time": "14:25",
+            "days": "Fri"
+          },
+          {
+            "section_id": "A3",
+            "schedule_type": "Tutorial",
+            "building": "Loeb Building",
+            "room": "A720",
+            "location": "Loeb Building A720",
+            "start_time": "14:35",
+            "end_time": "15:55",
+            "days": "Wed"
+          }
+        ]
+      },
+      {
+        "section_id": "B",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Tory Building",
+          "room": "340",
+          "location": "Tory Building 340",
+          "start_time": "11:35",
+          "end_time": "12:55",
+          "days": "Tue Thu"
+        },
+        "subsections": [
+          {
+            "section_id": "B1",
+            "schedule_type": "Tutorial",
+            "building": "Herzberg Laboratories",
+            "room": "4155",
+            "location": "Herzberg Laboratories 4155",
+            "start_time": "16:05",
+            "end_time": "17:25",
+            "days": "Tue"
+          },
+          {
+            "section_id": "B2",
+            "schedule_type": "Tutorial",
+            "building": "Herzberg Laboratories",
+            "room": "4155",
+            "location": "Herzberg Laboratories 4155",
+            "start_time": "16:05",
+            "end_time": "17:25",
+            "days": "Mon"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_code": "COMP 1006",
+    "title": "Introdu to Computer Science II",
+    "sections": [
+      {
+        "section_id": "A",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Nicol Building",
+          "room": "4010",
+          "location": "Nicol Building 4010",
+          "start_time": "16:05",
+          "end_time": "17:25",
+          "days": "Wed Fri"
+        },
+        "subsections": [
+          {
+            "section_id": "A1",
+            "schedule_type": "Tutorial",
+            "building": "Nicol Building",
+            "room": "4030",
+            "location": "Nicol Building 4030",
+            "start_time": "11:35",
+            "end_time": "12:55",
+            "days": "Mon"
+          },
+          {
+            "section_id": "A2",
+            "schedule_type": "Tutorial",
+            "building": "Nicol Building",
+            "room": "4030",
+            "location": "Nicol Building 4030",
+            "start_time": "13:05",
+            "end_time": "14:25",
+            "days": "Mon"
+          },
+          {
+            "section_id": "A3",
+            "schedule_type": "Tutorial",
+            "building": "Nicol Building",
+            "room": "4020",
+            "location": "Nicol Building 4020",
+            "start_time": "16:05",
+            "end_time": "17:25",
+            "days": "Mon"
+          }
+        ]
+      },
+      {
+        "section_id": "B",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Azrieli Theatre",
+          "room": "102",
+          "location": "Azrieli Theatre 102",
+          "start_time": "08:35",
+          "end_time": "09:55",
+          "days": "Wed Fri"
+        },
+        "subsections": [
+          {
+            "section_id": "B1",
+            "schedule_type": "Tutorial",
+            "building": "Nicol Building",
+            "room": "4030",
+            "location": "Nicol Building 4030",
+            "start_time": "10:05",
+            "end_time": "11:25",
+            "days": "Wed"
+          },
+          {
+            "section_id": "B2",
+            "schedule_type": "Tutorial",
+            "building": "Nicol Building",
+            "room": "4030",
+            "location": "Nicol Building 4030",
+            "start_time": "11:35",
+            "end_time": "12:55",
+            "days": "Wed"
+          },
+          {
+            "section_id": "B3",
+            "schedule_type": "Tutorial",
+            "building": "Nicol Building",
+            "room": "4050",
+            "location": "Nicol Building 4050",
+            "start_time": "13:05",
+            "end_time": "14:25",
+            "days": "Wed"
+          }
+        ]
+      },
+      {
+        "section_id": "D",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Azrieli Theatre",
+          "room": "101",
+          "location": "Azrieli Theatre 101",
+          "start_time": "14:35",
+          "end_time": "15:55",
+          "days": "Wed Fri"
+        },
+        "subsections": [
+          {
+            "section_id": "D1",
+            "schedule_type": "Tutorial",
+            "building": "Southam Hall",
+            "room": "304",
+            "location": "Southam Hall 304",
+            "start_time": "13:05",
+            "end_time": "14:25",
+            "days": "Thu"
+          },
+          {
+            "section_id": "D2",
+            "schedule_type": "Tutorial",
+            "building": "Tory Building",
+            "room": "447",
+            "location": "Tory Building 447",
+            "start_time": "19:35",
+            "end_time": "20:55",
+            "days": "Thu"
+          },
+          {
+            "section_id": "D3",
+            "schedule_type": "Tutorial",
+            "building": "Tory Building",
+            "room": "447",
+            "location": "Tory Building 447",
+            "start_time": "18:05",
+            "end_time": "19:25",
+            "days": "Thu"
+          }
+        ]
+      },
+      {
+        "section_id": "E",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Minto Centre",
+          "room": "5050",
+          "location": "Minto Centre 5050",
+          "start_time": "10:05",
+          "end_time": "11:25",
+          "days": "Tue Thu"
+        },
+        "subsections": [
+          {
+            "section_id": "E1",
+            "schedule_type": "Tutorial",
+            "building": "Southam Hall",
+            "room": "520",
+            "location": "Southam Hall 520",
+            "start_time": "13:05",
+            "end_time": "14:25",
+            "days": "Wed"
+          },
+          {
+            "section_id": "E2",
+            "schedule_type": "Tutorial",
+            "building": "St. Patrick's Building",
+            "room": "303",
+            "location": "St. Patrick's Building 303",
+            "start_time": "18:05",
+            "end_time": "19:25",
+            "days": "Tue"
+          },
+          {
+            "section_id": "E3",
+            "schedule_type": "Tutorial",
+            "building": "Loeb Building",
+            "room": "A720",
+            "location": "Loeb Building A720",
+            "start_time": "18:05",
+            "end_time": "19:25",
+            "days": "Wed"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_code": "COMP 1405",
+    "title": "Intro to Computer Science I",
+    "sections": [
+      {
+        "section_id": "A",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Azrieli Theatre",
+          "room": "101",
+          "location": "Azrieli Theatre 101",
+          "start_time": "08:35",
+          "end_time": "09:55",
+          "days": "Mon Wed"
+        },
+        "subsections": [
+          {
+            "section_id": "A1",
+            "schedule_type": "Tutorial",
+            "building": "Tory Building",
+            "room": "202",
+            "location": "Tory Building 202",
+            "start_time": "13:05",
+            "end_time": "14:25",
+            "days": "Mon"
+          },
+          {
+            "section_id": "A2",
+            "schedule_type": "Tutorial",
+            "building": "Tory Building",
+            "room": "447",
+            "location": "Tory Building 447",
+            "start_time": "13:05",
+            "end_time": "14:25",
+            "days": "Fri"
+          },
+          {
+            "section_id": "A3",
+            "schedule_type": "Tutorial",
+            "building": "Loeb Building",
+            "room": "A720",
+            "location": "Loeb Building A720",
+            "start_time": "14:35",
+            "end_time": "15:55",
+            "days": "Wed"
+          }
+        ]
+      },
+      {
+        "section_id": "B",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Tory Building",
+          "room": "340",
+          "location": "Tory Building 340",
+          "start_time": "11:35",
+          "end_time": "12:55",
+          "days": "Tue Thu"
+        },
+        "subsections": [
+          {
+            "section_id": "B1",
+            "schedule_type": "Tutorial",
+            "building": "Herzberg Laboratories",
+            "room": "4155",
+            "location": "Herzberg Laboratories 4155",
+            "start_time": "16:05",
+            "end_time": "17:25",
+            "days": "Tue"
+          },
+          {
+            "section_id": "B2",
+            "schedule_type": "Tutorial",
+            "building": "Herzberg Laboratories",
+            "room": "4155",
+            "location": "Herzberg Laboratories 4155",
+            "start_time": "16:05",
+            "end_time": "17:25",
+            "days": "Mon"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_code": "COMP 1406",
+    "title": "Intro to Computer Science II",
+    "sections": [
+      {
+        "section_id": "A",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Nicol Building",
+          "room": "4010",
+          "location": "Nicol Building 4010",
+          "start_time": "16:05",
+          "end_time": "17:25",
+          "days": "Wed Fri"
+        },
+        "subsections": [
+          {
+            "section_id": "A1",
+            "schedule_type": "Tutorial",
+            "building": "Nicol Building",
+            "room": "4030",
+            "location": "Nicol Building 4030",
+            "start_time": "11:35",
+            "end_time": "12:55",
+            "days": "Mon"
+          },
+          {
+            "section_id": "A2",
+            "schedule_type": "Tutorial",
+            "building": "Nicol Building",
+            "room": "4030",
+            "location": "Nicol Building 4030",
+            "start_time": "13:05",
+            "end_time": "14:25",
+            "days": "Mon"
+          },
+          {
+            "section_id": "A3",
+            "schedule_type": "Tutorial",
+            "building": "Nicol Building",
+            "room": "4020",
+            "location": "Nicol Building 4020",
+            "start_time": "16:05",
+            "end_time": "17:25",
+            "days": "Mon"
+          }
+        ]
+      },
+      {
+        "section_id": "B",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Azrieli Theatre",
+          "room": "102",
+          "location": "Azrieli Theatre 102",
+          "start_time": "08:35",
+          "end_time": "09:55",
+          "days": "Wed Fri"
+        },
+        "subsections": [
+          {
+            "section_id": "B1",
+            "schedule_type": "Tutorial",
+            "building": "Nicol Building",
+            "room": "4030",
+            "location": "Nicol Building 4030",
+            "start_time": "10:05",
+            "end_time": "11:25",
+            "days": "Wed"
+          },
+          {
+            "section_id": "B2",
+            "schedule_type": "Tutorial",
+            "building": "Nicol Building",
+            "room": "4030",
+            "location": "Nicol Building 4030",
+            "start_time": "11:35",
+            "end_time": "12:55",
+            "days": "Wed"
+          },
+          {
+            "section_id": "B3",
+            "schedule_type": "Tutorial",
+            "building": "Nicol Building",
+            "room": "4050",
+            "location": "Nicol Building 4050",
+            "start_time": "13:05",
+            "end_time": "14:25",
+            "days": "Wed"
+          }
+        ]
+      },
+      {
+        "section_id": "D",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Azrieli Theatre",
+          "room": "101",
+          "location": "Azrieli Theatre 101",
+          "start_time": "14:35",
+          "end_time": "15:55",
+          "days": "Wed Fri"
+        },
+        "subsections": [
+          {
+            "section_id": "D1",
+            "schedule_type": "Tutorial",
+            "building": "Southam Hall",
+            "room": "304",
+            "location": "Southam Hall 304",
+            "start_time": "13:05",
+            "end_time": "14:25",
+            "days": "Thu"
+          },
+          {
+            "section_id": "D2",
+            "schedule_type": "Tutorial",
+            "building": "Tory Building",
+            "room": "447",
+            "location": "Tory Building 447",
+            "start_time": "19:35",
+            "end_time": "20:55",
+            "days": "Thu"
+          },
+          {
+            "section_id": "D3",
+            "schedule_type": "Tutorial",
+            "building": "Tory Building",
+            "room": "447",
+            "location": "Tory Building 447",
+            "start_time": "18:05",
+            "end_time": "19:25",
+            "days": "Thu"
+          }
+        ]
+      },
+      {
+        "section_id": "E",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Minto Centre",
+          "room": "5050",
+          "location": "Minto Centre 5050",
+          "start_time": "10:05",
+          "end_time": "11:25",
+          "days": "Tue Thu"
+        },
+        "subsections": [
+          {
+            "section_id": "E1",
+            "schedule_type": "Tutorial",
+            "building": "Southam Hall",
+            "room": "520",
+            "location": "Southam Hall 520",
+            "start_time": "13:05",
+            "end_time": "14:25",
+            "days": "Wed"
+          },
+          {
+            "section_id": "E2",
+            "schedule_type": "Tutorial",
+            "building": "St. Patrick's Building",
+            "room": "303",
+            "location": "St. Patrick's Building 303",
+            "start_time": "18:05",
+            "end_time": "19:25",
+            "days": "Tue"
+          },
+          {
+            "section_id": "E3",
+            "schedule_type": "Tutorial",
+            "building": "Loeb Building",
+            "room": "A720",
+            "location": "Loeb Building A720",
+            "start_time": "18:05",
+            "end_time": "19:25",
+            "days": "Wed"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_code": "COMP 1501",
+    "title": "Intro to Computer Game Design",
+    "sections": [
+      {
+        "section_id": "A",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Tory Building",
+          "room": "446",
+          "location": "Tory Building 446",
+          "start_time": "10:05",
+          "end_time": "11:25",
+          "days": "Mon Wed"
+        },
+        "subsections": [
+          {
+            "section_id": "A1",
+            "schedule_type": "Tutorial",
+            "building": "Herzberg Laboratories",
+            "room": "5151",
+            "location": "Herzberg Laboratories 5151",
+            "start_time": "11:35",
+            "end_time": "12:55",
+            "days": "Mon"
+          },
+          {
+            "section_id": "A2",
+            "schedule_type": "Tutorial",
+            "building": "Herzberg Laboratories",
+            "room": "5151",
+            "location": "Herzberg Laboratories 5151",
+            "start_time": "14:35",
+            "end_time": "15:55",
+            "days": "Mon"
+          },
+          {
+            "section_id": "A3",
+            "schedule_type": "Tutorial",
+            "building": "Herzberg Laboratories",
+            "room": "5151",
+            "location": "Herzberg Laboratories 5151",
+            "start_time": "13:05",
+            "end_time": "14:25",
+            "days": "Mon"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_code": "COMP 1805",
+    "title": "Discrete Structures I",
+    "sections": [
+      {
+        "section_id": "A",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Nicol Building",
+          "room": "3020",
+          "location": "Nicol Building 3020",
+          "start_time": "11:35",
+          "end_time": "12:55",
+          "days": "Wed Fri"
+        },
+        "subsections": [
+          {
+            "section_id": "A1",
+            "schedule_type": "Tutorial",
+            "building": "St. Patrick's Building",
+            "room": "303",
+            "location": "St. Patrick's Building 303",
+            "start_time": "16:35",
+            "end_time": "17:25",
+            "days": "Fri"
+          },
+          {
+            "section_id": "A2",
+            "schedule_type": "Tutorial",
+            "building": "St. Patrick's Building",
+            "room": "303",
+            "location": "St. Patrick's Building 303",
+            "start_time": "14:35",
+            "end_time": "15:25",
+            "days": "Wed"
+          }
+        ]
+      },
+      {
+        "section_id": "B",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Loeb Building",
+          "room": "C164",
+          "location": "Loeb Building C164",
+          "start_time": "16:05",
+          "end_time": "17:25",
+          "days": "Tue Thu"
+        },
+        "subsections": [
+          {
+            "section_id": "B1",
+            "schedule_type": "Tutorial",
+            "building": "St. Patrick's Building",
+            "room": "303",
+            "location": "St. Patrick's Building 303",
+            "start_time": "09:35",
+            "end_time": "10:25",
+            "days": "Mon"
+          },
+          {
+            "section_id": "B2",
+            "schedule_type": "Tutorial",
+            "building": "St. Patrick's Building",
+            "room": "303",
+            "location": "St. Patrick's Building 303",
+            "start_time": "13:35",
+            "end_time": "14:25",
+            "days": "Tue"
+          }
+        ]
+      },
+      {
+        "section_id": "C",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "ON",
+          "room": "LINE",
+          "location": "ON LINE",
+          "start_time": "",
+          "end_time": "",
+          "days": ""
+        },
+        "subsections": [
+          {
+            "section_id": "C1",
+            "schedule_type": "Tutorial",
+            "building": "Tory Building",
+            "room": "446",
+            "location": "Tory Building 446",
+            "start_time": "13:35",
+            "end_time": "14:25",
+            "days": "Fri"
+          },
+          {
+            "section_id": "C2",
+            "schedule_type": "Tutorial",
+            "building": "St. Patrick's Building",
+            "room": "303",
+            "location": "St. Patrick's Building 303",
+            "start_time": "08:35",
+            "end_time": "09:25",
+            "days": "Thu"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_code": "COMP 2108",
+    "title": "Applied Crypto and Authentic",
+    "sections": [
+      {
+        "section_id": "A",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Tory Building",
+          "room": "360",
+          "location": "Tory Building 360",
+          "start_time": "10:05",
+          "end_time": "11:25",
+          "days": "Tue Thu"
+        }
+      }
+    ]
+  },
+  {
+    "course_code": "COMP 2109",
+    "title": "Intro to Security and Privacy",
+    "sections": [
+      {
+        "section_id": "A",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Tory Building",
+          "room": "238",
+          "location": "Tory Building 238",
+          "start_time": "13:05",
+          "end_time": "14:25",
+          "days": "Tue Thu"
+        }
+      }
+    ]
+  },
+  {
+    "course_code": "COMP 2401",
+    "title": "Intro to Systems Programming",
+    "sections": [
+      {
+        "section_id": "A",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Mackenzie Building",
+          "room": "4499",
+          "location": "Mackenzie Building 4499",
+          "start_time": "13:05",
+          "end_time": "14:25",
+          "days": "Mon Wed"
+        },
+        "subsections": [
+          {
+            "section_id": "A1",
+            "schedule_type": "Tutorial",
+            "building": "Herzberg Laboratories",
+            "room": "4155",
+            "location": "Herzberg Laboratories 4155",
+            "start_time": "14:35",
+            "end_time": "15:55",
+            "days": "Mon"
+          },
+          {
+            "section_id": "A2",
+            "schedule_type": "Tutorial",
+            "building": "Herzberg Laboratories",
+            "room": "4155",
+            "location": "Herzberg Laboratories 4155",
+            "start_time": "11:35",
+            "end_time": "12:55",
+            "days": "Fri"
+          }
+        ]
+      },
+      {
+        "section_id": "B",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "ON",
+          "room": "LINE",
+          "location": "ON LINE",
+          "start_time": "14:35",
+          "end_time": "15:55",
+          "days": "Mon Wed"
+        },
+        "subsections": [
+          {
+            "section_id": "B1",
+            "schedule_type": "Tutorial",
+            "building": "ON",
+            "room": "LINE",
+            "location": "ON LINE",
+            "start_time": "",
+            "end_time": "",
+            "days": ""
+          },
+          {
+            "section_id": "B2",
+            "schedule_type": "Tutorial",
+            "building": "ON",
+            "room": "LINE",
+            "location": "ON LINE",
+            "start_time": "",
+            "end_time": "",
+            "days": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_code": "COMP 2402",
+    "title": "Abstract Data Types & Algorithms",
+    "sections": [
+      {
+        "section_id": "A",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Minto Centre",
+          "room": "5050",
+          "location": "Minto Centre 5050",
+          "start_time": "16:05",
+          "end_time": "17:25",
+          "days": "Tue Thu"
+        }
+      },
+      {
+        "section_id": "B",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Nicol Building",
+          "room": "3020",
+          "location": "Nicol Building 3020",
+          "start_time": "13:05",
+          "end_time": "14:25",
+          "days": "Tue Thu"
+        }
+      }
+    ]
+  },
+  {
+    "course_code": "COMP 2404",
+    "title": "Intro to Software Engineering",
+    "sections": [
+      {
+        "section_id": "A",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Southam Hall",
+          "room": "THB",
+          "location": "Southam Hall THB",
+          "start_time": "08:35",
+          "end_time": "09:55",
+          "days": "Tue Thu"
+        },
+        "subsections": [
+          {
+            "section_id": "A1",
+            "schedule_type": "Tutorial",
+            "building": "Tory Building",
+            "room": "446",
+            "location": "Tory Building 446",
+            "start_time": "08:35",
+            "end_time": "09:55",
+            "days": "Wed"
+          },
+          {
+            "section_id": "A2",
+            "schedule_type": "Tutorial",
+            "building": "Tory Building",
+            "room": "340",
+            "location": "Tory Building 340",
+            "start_time": "18:05",
+            "end_time": "19:25",
+            "days": "Tue"
+          },
+          {
+            "section_id": "A3",
+            "schedule_type": "Tutorial",
+            "building": "Tory Building",
+            "room": "240",
+            "location": "Tory Building 240",
+            "start_time": "16:05",
+            "end_time": "17:25",
+            "days": "Tue"
+          }
+        ]
+      },
+      {
+        "section_id": "B",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Minto Centre",
+          "room": "2000",
+          "location": "Minto Centre 2000",
+          "start_time": "08:35",
+          "end_time": "09:55",
+          "days": "Mon Wed"
+        },
+        "subsections": [
+          {
+            "section_id": "B1",
+            "schedule_type": "Tutorial",
+            "building": "Tory Building",
+            "room": "238",
+            "location": "Tory Building 238",
+            "start_time": "08:35",
+            "end_time": "09:55",
+            "days": "Tue"
+          },
+          {
+            "section_id": "B2",
+            "schedule_type": "Tutorial",
+            "building": "Tory Building",
+            "room": "238",
+            "location": "Tory Building 238",
+            "start_time": "18:05",
+            "end_time": "19:25",
+            "days": "Thu"
+          },
+          {
+            "section_id": "B3",
+            "schedule_type": "Tutorial",
+            "building": "Tory Building",
+            "room": "447",
+            "location": "Tory Building 447",
+            "start_time": "10:05",
+            "end_time": "11:25",
+            "days": "Fri"
+          }
+        ]
+      },
+      {
+        "section_id": "C",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Nideyinàn  (former UC)",
+          "room": "231",
+          "location": "Nideyinàn  (former UC) 231",
+          "start_time": "10:05",
+          "end_time": "11:25",
+          "days": "Mon Wed"
+        },
+        "subsections": [
+          {
+            "section_id": "C1",
+            "schedule_type": "Tutorial",
+            "building": "Tory Building",
+            "room": "238",
+            "location": "Tory Building 238",
+            "start_time": "10:05",
+            "end_time": "11:25",
+            "days": "Fri"
+          },
+          {
+            "section_id": "C2",
+            "schedule_type": "Tutorial",
+            "building": "Tory Building",
+            "room": "447",
+            "location": "Tory Building 447",
+            "start_time": "18:05",
+            "end_time": "19:25",
+            "days": "Tue"
+          },
+          {
+            "section_id": "C3",
+            "schedule_type": "Tutorial",
+            "building": "St. Patrick's Building",
+            "room": "303",
+            "location": "St. Patrick's Building 303",
+            "start_time": "14:35",
+            "end_time": "15:55",
+            "days": "Mon"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_code": "COMP 2406",
+    "title": "Fundamentals Web Applications",
+    "sections": [
+      {
+        "section_id": "A",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Azrieli Theatre",
+          "room": "101",
+          "location": "Azrieli Theatre 101",
+          "start_time": "14:35",
+          "end_time": "15:55",
+          "days": "Tue Thu"
+        },
+        "subsections": [
+          {
+            "section_id": "A1",
+            "schedule_type": "Tutorial",
+            "building": "Tory Building",
+            "room": "447",
+            "location": "Tory Building 447",
+            "start_time": "11:35",
+            "end_time": "12:55",
+            "days": "Fri"
+          },
+          {
+            "section_id": "A2",
+            "schedule_type": "Tutorial",
+            "building": "Tory Building",
+            "room": "342",
+            "location": "Tory Building 342",
+            "start_time": "19:35",
+            "end_time": "20:55",
+            "days": "Thu"
+          },
+          {
+            "section_id": "A3",
+            "schedule_type": "Tutorial",
+            "building": "Tory Building",
+            "room": "340",
+            "location": "Tory Building 340",
+            "start_time": "10:05",
+            "end_time": "11:25",
+            "days": "Mon"
+          }
+        ]
+      },
+      {
+        "section_id": "B",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Minto Centre",
+          "room": "2000",
+          "location": "Minto Centre 2000",
+          "start_time": "16:05",
+          "end_time": "17:25",
+          "days": "Mon Wed"
+        },
+        "subsections": [
+          {
+            "section_id": "B1",
+            "schedule_type": "Tutorial",
+            "building": "Tory Building",
+            "room": "240",
+            "location": "Tory Building 240",
+            "start_time": "16:05",
+            "end_time": "17:25",
+            "days": "Thu"
+          },
+          {
+            "section_id": "B2",
+            "schedule_type": "Tutorial",
+            "building": "Tory Building",
+            "room": "240",
+            "location": "Tory Building 240",
+            "start_time": "18:05",
+            "end_time": "19:25",
+            "days": "Wed"
+          },
+          {
+            "section_id": "B3",
+            "schedule_type": "Tutorial",
+            "building": "Tory Building",
+            "room": "238",
+            "location": "Tory Building 238",
+            "start_time": "10:05",
+            "end_time": "11:25",
+            "days": "Tue"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_code": "COMP 2501",
+    "title": "Compter Game Design & Develop",
+    "sections": [
+      {
+        "section_id": "A",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Mackenzie Building",
+          "room": "4499",
+          "location": "Mackenzie Building 4499",
+          "start_time": "10:05",
+          "end_time": "11:25",
+          "days": "Tue Thu"
+        },
+        "subsections": [
+          {
+            "section_id": "A1",
+            "schedule_type": "Tutorial",
+            "building": "Herzberg Laboratories",
+            "room": "5151",
+            "location": "Herzberg Laboratories 5151",
+            "start_time": "08:35",
+            "end_time": "09:55",
+            "days": "Wed"
+          },
+          {
+            "section_id": "A2",
+            "schedule_type": "Tutorial",
+            "building": "Herzberg Laboratories",
+            "room": "5151",
+            "location": "Herzberg Laboratories 5151",
+            "start_time": "08:35",
+            "end_time": "09:55",
+            "days": "Tue"
+          },
+          {
+            "section_id": "A3",
+            "schedule_type": "Tutorial",
+            "building": "Herzberg Laboratories",
+            "room": "5151",
+            "location": "Herzberg Laboratories 5151",
+            "start_time": "10:05",
+            "end_time": "11:25",
+            "days": "Mon"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_code": "COMP 2804",
+    "title": "Discrete Structures II",
+    "sections": [
+      {
+        "section_id": "A",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Minto Centre",
+          "room": "2000",
+          "location": "Minto Centre 2000",
+          "start_time": "17:35",
+          "end_time": "18:55",
+          "days": "Mon Wed"
+        }
+      },
+      {
+        "section_id": "B",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Health Science Building",
+          "room": "1301",
+          "location": "Health Science Building 1301",
+          "start_time": "11:35",
+          "end_time": "12:55",
+          "days": "Mon Wed"
+        }
+      }
+    ]
+  },
+  {
+    "course_code": "COMP 3000",
+    "title": "Operating Systems",
+    "sections": [
+      {
+        "section_id": "A",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Tory Building",
+          "room": "360",
+          "location": "Tory Building 360",
+          "start_time": "13:05",
+          "end_time": "14:25",
+          "days": "Mon Wed"
+        },
+        "subsections": [
+          {
+            "section_id": "A1",
+            "schedule_type": "Tutorial",
+            "building": "Tory Building",
+            "room": "238",
+            "location": "Tory Building 238",
+            "start_time": "08:35",
+            "end_time": "09:55",
+            "days": "Fri"
+          },
+          {
+            "section_id": "A2",
+            "schedule_type": "Tutorial",
+            "building": "St. Patrick's Building",
+            "room": "303",
+            "location": "St. Patrick's Building 303",
+            "start_time": "18:05",
+            "end_time": "19:25",
+            "days": "Thu"
+          },
+          {
+            "section_id": "A3",
+            "schedule_type": "Tutorial",
+            "building": "Southam Hall",
+            "room": "624",
+            "location": "Southam Hall 624",
+            "start_time": "14:35",
+            "end_time": "15:55",
+            "days": "Fri"
+          }
+        ]
+      },
+      {
+        "section_id": "B",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Nicol Building",
+          "room": "4010",
+          "location": "Nicol Building 4010",
+          "start_time": "08:35",
+          "end_time": "09:55",
+          "days": "Mon Wed"
+        },
+        "subsections": [
+          {
+            "section_id": "B1",
+            "schedule_type": "Tutorial",
+            "building": "Nicol Building",
+            "room": "3030",
+            "location": "Nicol Building 3030",
+            "start_time": "10:05",
+            "end_time": "11:25",
+            "days": "Wed"
+          },
+          {
+            "section_id": "B2",
+            "schedule_type": "Tutorial",
+            "building": "Nicol Building",
+            "room": "3020",
+            "location": "Nicol Building 3020",
+            "start_time": "18:05",
+            "end_time": "19:25",
+            "days": "Tue"
+          },
+          {
+            "section_id": "B3",
+            "schedule_type": "Tutorial",
+            "building": "Southam Hall",
+            "room": "304",
+            "location": "Southam Hall 304",
+            "start_time": "10:05",
+            "end_time": "11:25",
+            "days": "Mon"
+          }
+        ]
+      },
+      {
+        "section_id": "C",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Azrieli Theatre",
+          "room": "101",
+          "location": "Azrieli Theatre 101",
+          "start_time": "10:05",
+          "end_time": "11:25",
+          "days": "Tue Thu"
+        },
+        "subsections": [
+          {
+            "section_id": "C1",
+            "schedule_type": "Tutorial",
+            "building": "Nideyinàn  (former UC)",
+            "room": "282",
+            "location": "Nideyinàn  (former UC) 282",
+            "start_time": "08:35",
+            "end_time": "09:55",
+            "days": "Tue"
+          },
+          {
+            "section_id": "C2",
+            "schedule_type": "Tutorial",
+            "building": "Southam Hall",
+            "room": "304",
+            "location": "Southam Hall 304",
+            "start_time": "18:05",
+            "end_time": "19:25",
+            "days": "Mon"
+          },
+          {
+            "section_id": "C3",
+            "schedule_type": "Tutorial",
+            "building": "Southam Hall",
+            "room": "304",
+            "location": "Southam Hall 304",
+            "start_time": "08:35",
+            "end_time": "09:55",
+            "days": "Fri"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_code": "COMP 3002",
+    "title": "Compiler Construction",
+    "sections": [
+      {
+        "section_id": "A",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Tory Building",
+          "room": "202",
+          "location": "Tory Building 202",
+          "start_time": "18:05",
+          "end_time": "20:55",
+          "days": "Tue"
+        }
+      }
+    ]
+  },
+  {
+    "course_code": "COMP 3004",
+    "title": "Object-Oriented Software Engin",
+    "sections": [
+      {
+        "section_id": "A",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Nicol Building",
+          "room": "4010",
+          "location": "Nicol Building 4010",
+          "start_time": "11:35",
+          "end_time": "12:55",
+          "days": "Wed Fri"
+        }
+      },
+      {
+        "section_id": "B",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Health Science Building",
+          "room": "1301",
+          "location": "Health Science Building 1301",
+          "start_time": "14:35",
+          "end_time": "15:55",
+          "days": "Mon Wed"
+        }
+      }
+    ]
+  },
+  {
+    "course_code": "COMP 3005",
+    "title": "Database Management Systems",
+    "sections": [
+      {
+        "section_id": "A",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "ON",
+          "room": "LINE",
+          "location": "ON LINE",
+          "start_time": "13:05",
+          "end_time": "14:25",
+          "days": "Wed Fri"
+        }
+      },
+      {
+        "section_id": "B",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "ON",
+          "room": "LINE",
+          "location": "ON LINE",
+          "start_time": "11:35",
+          "end_time": "12:55",
+          "days": "Tue Thu"
+        }
+      }
+    ]
+  },
+  {
+    "course_code": "COMP 3007",
+    "title": "Programming Paradigms",
+    "sections": [
+      {
+        "section_id": "A",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Nideyinàn  (former UC)",
+          "room": "231",
+          "location": "Nideyinàn  (former UC) 231",
+          "start_time": "10:05",
+          "end_time": "11:25",
+          "days": "Tue Thu"
+        }
+      },
+      {
+        "section_id": "B",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Tory Building",
+          "room": "360",
+          "location": "Tory Building 360",
+          "start_time": "13:05",
+          "end_time": "14:25",
+          "days": "Tue Thu"
+        }
+      },
+      {
+        "section_id": "C",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Nicol Building",
+          "room": "4010",
+          "location": "Nicol Building 4010",
+          "start_time": "10:05",
+          "end_time": "11:25",
+          "days": "Mon Wed"
+        }
+      }
+    ]
+  },
+  {
+    "course_code": "COMP 3008",
+    "title": "Human-Computer Interaction",
+    "sections": [
+      {
+        "section_id": "A",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Richcraft Hall",
+          "room": "2200",
+          "location": "Richcraft Hall 2200",
+          "start_time": "14:35",
+          "end_time": "15:55",
+          "days": "Tue Thu"
+        }
+      }
+    ]
+  },
+  {
+    "course_code": "COMP 3203",
+    "title": "Principles of Computer Network",
+    "sections": [
+      {
+        "section_id": "A",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Azrieli Theatre",
+          "room": "101",
+          "location": "Azrieli Theatre 101",
+          "start_time": "08:35",
+          "end_time": "09:55",
+          "days": "Tue Thu"
+        },
+        "subsections": [
+          {
+            "section_id": "A1",
+            "schedule_type": "Tutorial",
+            "building": "Minto Centre",
+            "room": "5050",
+            "location": "Minto Centre 5050",
+            "start_time": "08:35",
+            "end_time": "09:55",
+            "days": "Fri"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_code": "COMP 3308",
+    "title": "Bioinformatics",
+    "sections": [
+      {
+        "section_id": "A",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Mackenzie Building",
+          "room": "3165",
+          "location": "Mackenzie Building 3165",
+          "start_time": "12:35",
+          "end_time": "14:25",
+          "days": "Tue"
+        },
+        "subsections": [
+          {
+            "section_id": "A01",
+            "schedule_type": "Other",
+            "building": "Southam Hall",
+            "room": "509",
+            "location": "Southam Hall 509",
+            "start_time": "08:35",
+            "end_time": "11:25",
+            "days": "Fri"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_code": "COMP 3804",
+    "title": "Design & Analy of Algorithms I",
+    "sections": [
+      {
+        "section_id": "A",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Richcraft Hall",
+          "room": "2200",
+          "location": "Richcraft Hall 2200",
+          "start_time": "08:35",
+          "end_time": "09:55",
+          "days": "Tue Thu"
+        },
+        "subsections": [
+          {
+            "section_id": "A1",
+            "schedule_type": "Tutorial",
+            "building": "Nideyinàn  (former UC)",
+            "room": "231",
+            "location": "Nideyinàn  (former UC) 231",
+            "start_time": "17:35",
+            "end_time": "18:55",
+            "days": "Wed"
+          }
+        ]
+      },
+      {
+        "section_id": "B",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Southam Hall",
+          "room": "THB",
+          "location": "Southam Hall THB",
+          "start_time": "16:05",
+          "end_time": "17:25",
+          "days": "Mon Wed"
+        },
+        "subsections": [
+          {
+            "section_id": "B1",
+            "schedule_type": "Tutorial",
+            "building": "Azrieli Theatre",
+            "room": "301",
+            "location": "Azrieli Theatre 301",
+            "start_time": "17:35",
+            "end_time": "18:55",
+            "days": "Wed"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "course_code": "COMP 4107",
+    "title": "Neural Networks",
+    "sections": [
+      {
+        "section_id": "B",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Minto Centre",
+          "room": "5050",
+          "location": "Minto Centre 5050",
+          "start_time": "08:35",
+          "end_time": "09:55",
+          "days": "Mon Wed"
+        }
+      }
+    ]
+  },
+  {
+    "course_code": "COMP 4108",
+    "title": "Computer Systems Security",
+    "sections": [
+      {
+        "section_id": "B",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Mackenzie Building",
+          "room": "3275",
+          "location": "Mackenzie Building 3275",
+          "start_time": "14:35",
+          "end_time": "15:55",
+          "days": "Mon Wed"
+        }
+      }
+    ]
+  },
+  {
+    "course_code": "COMP 4203",
+    "title": "Wireless Networks & Security",
+    "sections": [
+      {
+        "section_id": "A",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Tory Building",
+          "room": "447",
+          "location": "Tory Building 447",
+          "start_time": "16:05",
+          "end_time": "17:25",
+          "days": "Mon Wed"
+        }
+      }
+    ]
+  },
+  {
+    "course_code": "COMP 4501",
+    "title": "Real-Time Games",
+    "sections": [
+      {
+        "section_id": "A",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Southam Hall",
+          "room": "413",
+          "location": "Southam Hall 413",
+          "start_time": "13:05",
+          "end_time": "14:25",
+          "days": "Tue Thu"
+        }
+      }
+    ]
+  },
+  {
+    "course_code": "COMP 4601",
+    "title": "Mobile Multimedia",
+    "sections": [
+      {
+        "section_id": "A",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Nideyinàn  (former UC)",
+          "room": "231",
+          "location": "Nideyinàn  (former UC) 231",
+          "start_time": "11:35",
+          "end_time": "13:25",
+          "days": "Mon Wed"
+        }
+      }
+    ]
+  },
+  {
+    "course_code": "COMP 4602",
+    "title": "Social Networking",
+    "sections": [
+      {
+        "section_id": "A",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Southam Hall",
+          "room": "304",
+          "location": "Southam Hall 304",
+          "start_time": "14:35",
+          "end_time": "16:25",
+          "days": "Tue Thu"
+        }
+      }
+    ]
+  },
+  {
+    "course_code": "COMP 4900",
+    "title": "Gen AI and Lrg Language Models",
+    "sections": [
+      {
+        "section_id": "A",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "St. Patrick's Building",
+          "room": "100",
+          "location": "St. Patrick's Building 100",
+          "start_time": "16:05",
+          "end_time": "17:25",
+          "days": "Tue Thu"
+        }
+      },
+      {
+        "section_id": "C",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Southam Hall",
+          "room": "515",
+          "location": "Southam Hall 515",
+          "start_time": "18:05",
+          "end_time": "19:25",
+          "days": "Tue Thu"
+        }
+      },
+      {
+        "section_id": "E",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Loeb Building",
+          "room": "C164",
+          "location": "Loeb Building C164",
+          "start_time": "08:35",
+          "end_time": "09:55",
+          "days": "Tue Thu"
+        }
+      },
+      {
+        "section_id": "H",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Loeb Building",
+          "room": "C264",
+          "location": "Loeb Building C264",
+          "start_time": "10:05",
+          "end_time": "11:25",
+          "days": "Tue Thu"
+        }
+      },
+      {
+        "section_id": "J",
+        "lecture": {
+          "schedule_type": "Other",
+          "building": "Southam Hall",
+          "room": "515",
+          "location": "Southam Hall 515",
+          "start_time": "10:05",
+          "end_time": "11:25",
+          "days": "Mon Wed"
+        }
+      },
+      {
+        "section_id": "W",
+        "lecture": {
+          "schedule_type": "Laboratory",
+          "building": "ON",
+          "room": "LINE",
+          "location": "ON LINE",
+          "start_time": "11:35",
+          "end_time": "14:25",
+          "days": "Tue"
+        }
+      }
+    ]
+  },
+  {
+    "course_code": "COMP 5407",
+    "title": "Authentication & Software Sec",
+    "sections": [
+      {
+        "section_id": "W",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Nideyinàn  (former UC)",
+          "room": "280",
+          "location": "Nideyinàn  (former UC) 280",
+          "start_time": "11:35",
+          "end_time": "12:55",
+          "days": "Mon Wed"
+        }
+      }
+    ]
+  },
+  {
+    "course_code": "COMP 5801",
+    "title": "Gen AI and Lrg Language Models",
+    "sections": [
+      {
+        "section_id": "H",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "St. Patrick's Building",
+          "room": "100",
+          "location": "St. Patrick's Building 100",
+          "start_time": "16:05",
+          "end_time": "17:25",
+          "days": "Tue Thu"
+        }
+      },
+      {
+        "section_id": "W",
+        "lecture": {
+          "schedule_type": "Other",
+          "building": "Southam Hall",
+          "room": "318",
+          "location": "Southam Hall 318",
+          "start_time": "08:35",
+          "end_time": "09:55",
+          "days": "Tue Thu"
+        }
+      }
+    ]
+  },
+  {
+    "course_code": "COMP 5900",
+    "title": "Software for Mobile Networks",
+    "sections": [
+      {
+        "section_id": "A",
+        "lecture": {
+          "schedule_type": "Other",
+          "building": "Southam Hall",
+          "room": "518",
+          "location": "Southam Hall 518",
+          "start_time": "11:35",
+          "end_time": "12:55",
+          "days": "Tue Thu"
+        }
+      },
+      {
+        "section_id": "B",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Loeb Building",
+          "room": "C264",
+          "location": "Loeb Building C264",
+          "start_time": "10:05",
+          "end_time": "11:25",
+          "days": "Tue Thu"
+        }
+      },
+      {
+        "section_id": "C",
+        "lecture": {
+          "schedule_type": "Lecture",
+          "building": "Southam Hall",
+          "room": "304",
+          "location": "Southam Hall 304",
+          "start_time": "14:35",
+          "end_time": "16:25",
+          "days": "Tue Thu"
+        }
+      },
+      {
+        "section_id": "D",
+        "lecture": {
+          "schedule_type": "Seminar",
+          "building": "Southam Hall",
+          "room": "515",
+          "location": "Southam Hall 515",
+          "start_time": "10:05",
+          "end_time": "11:25",
+          "days": "Mon Wed"
+        }
+      },
+      {
+        "section_id": "E",
+        "lecture": {
+          "schedule_type": "Other",
+          "building": "Tory Building",
+          "room": "447",
+          "location": "Tory Building 447",
+          "start_time": "08:35",
+          "end_time": "09:55",
+          "days": "Wed Fri"
+        }
+      },
+      {
+        "section_id": "I",
+        "lecture": {
+          "schedule_type": "Other",
+          "building": "Southam Hall",
+          "room": "515",
+          "location": "Southam Hall 515",
+          "start_time": "18:05",
+          "end_time": "19:25",
+          "days": "Tue Thu"
+        }
+      }
+    ]
+  }
+]
