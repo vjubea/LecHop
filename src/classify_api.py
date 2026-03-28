@@ -50,7 +50,7 @@ if _THIS_DIR not in sys.path:
 import pickle
 
 from config import CLASS_NAMES, DEVICE, K_FOLDS, MODEL_DIR
-from model_builder import get_carleton_model
+from cnn_model import get_carleton_model
 
 app = Flask(__name__)
 CORS(app)

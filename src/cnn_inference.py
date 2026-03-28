@@ -83,4 +83,30 @@ def predict_single_image(model, image_path, transform):
 
 
 if __name__ == "__main__":
-    print("Inference module loaded. Use train.py to start the training process.")
+    print("🧪 Running Smoke Test for Evaluation Module...")
+    
+    # 1. Create Dummy Data (Simulating 5 Folds)
+    fake_val_accs = [0.82, 0.85, 0.88, 0.84, 0.86]
+    fake_test_accs = [0.80, 0.83, 0.87, 0.81, 0.84]
+    
+    # 2. Create Dummy Labels/Preds (3 Classes)
+    # 0: Tory, 1: Azrieli, 2: Library
+    # Let's pretend the model missed a few Tory Building shots
+    fake_labels = [0, 0, 0, 1, 1, 1, 2, 2, 2]
+    fake_preds  = [0, 0, 1, 1, 1, 1, 2, 2, 0] 
+    fake_classes = ["Tory_Building", "Azrieli_Theatre", "Library"]
+
+    try:
+        results = display_final_results(
+            val_accuracies=fake_val_accs,
+            test_accuracies=fake_test_accs,
+            all_labels=fake_labels,
+            all_preds=fake_preds,
+            class_names=fake_classes,
+            confusion_matrix_path="smoke_test_cm.png",
+            show_plot=True # This will pop up a window to verify the colors
+        )
+        print("\n✅ Smoke Test Passed: Statistics calculated and Matrix saved.")
+        
+    except Exception as e:
+        print(f"\n❌ Smoke Test Failed: {e}")

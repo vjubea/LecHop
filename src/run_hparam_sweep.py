@@ -36,8 +36,8 @@ if _SRC not in sys.path:
 
 from config import DATA_DIR, K_FOLDS, MODEL_DIR
 from data_loader import prepare_carleton_dataloaders
-from model_builder import get_carleton_model
-from train import cross_validate_with_test
+from cnn_model import get_carleton_model
+from train_cnn import cross_validate_with_test
 
 SAVE_PRODUCTION = os.environ.get("SAVE_PRODUCTION_CHECKPOINTS", "").lower() in ("1", "true", "yes")
 

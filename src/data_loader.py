@@ -38,7 +38,7 @@ def get_carleton_transforms(aug_preset: str = "strong"):
     ])
 
     if aug_preset == "weak":
-        train_ts = transforms.Compose([
+        train_aug = transforms.Compose([
             transforms.Resize((224, 224)),
             transforms.RandomRotation(15),
             transforms.RandomHorizontalFlip(),
@@ -47,7 +47,7 @@ def get_carleton_transforms(aug_preset: str = "strong"):
             norm,
         ])
     else:
-        train_ts = transforms.Compose([
+        train_aug = transforms.Compose([
             transforms.Resize(256),
             transforms.RandomResizedCrop(224, scale=(0.5, 1.0), ratio=(0.75, 1.33)),
             transforms.RandomHorizontalFlip(),
@@ -58,7 +58,7 @@ def get_carleton_transforms(aug_preset: str = "strong"):
             transforms.ToTensor(),
             norm,
         ])
-    return train_ts, val_ts
+    return train_aug, val_ts
 
 
 # --- 3. THE DATA LOADER FACTORY ---
@@ -67,10 +67,10 @@ def prepare_carleton_dataloaders(root_dir, aug_preset: str = "strong"):
     Loads the raw images and prepares the specialized Carleton transform pipelines.
     Returns: full_dataset, train_transforms, val_transforms
     """
-    train_ts, val_ts = get_carleton_transforms(aug_preset)
+    train_aug, val_ts = get_carleton_transforms(aug_preset)
     full_dataset = datasets.ImageFolder(root=root_dir, transform=None)
     print(f"✅ Dataset Loaded: {len(full_dataset)} images found in {len(full_dataset.classes)} classes (aug={aug_preset}).")
-    return full_dataset, train_ts, val_ts
+    return full_dataset, train_aug, val_ts
 
 # --- 4. THE SAMPLER HELPER ---
 def get_weighted_sampler(subset, full_dataset):
