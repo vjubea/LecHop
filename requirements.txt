@@ -3,6 +3,7 @@ torchvision
 transformers
 datasets
 numpy
+pandas
 pyaudio
 scikit-learn
 seaborn
@@ -12,3 +13,6 @@ pillow-heif
 scipy
 flask
 flask-cors
+sentence_transformers
+datetime
+spacy

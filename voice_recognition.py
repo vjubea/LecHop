@@ -2,6 +2,7 @@ from transformers import WhisperProcessor, WhisperForConditionalGeneration
 from datasets import load_dataset
 import pyaudio
 import numpy as np
+import requests
 
 processor = WhisperProcessor.from_pretrained("openai/whisper-tiny")
 model = WhisperForConditionalGeneration.from_pretrained("openai/whisper-tiny")
@@ -41,8 +42,24 @@ def transcribeAudio(sample):
 
 def main():
     sample = recordAudio()
-    transcription = transcribeAudio(sample)
-    print(f'TRANSCRIBED AUDIO: {transcription}')
+    
+    # 1. Get the transcription (which is a list)
+    transcription_list = transcribeAudio(sample)
+    
+    # 2. Extract the first item and strip any extra whitespace
+    transcription_text = transcription_list[0].strip()
+    print(f"TRANSCRIBED AUDIO: '{transcription_text}'")
+
+    # 3. Send the clean string to the API
+    response = requests.post("http://localhost:5001/parse", json={"query": transcription_text})
+    
+    # 4. Better error handling! Check the status code before parsing JSON
+    if response.status_code == 200:
+        print("\nAPI Response:")
+        print(response.json())
+    else:
+        print(f"\nAPI Error ({response.status_code}):")
+        print(response.text) # Prints the actual error message instead of crashing
 
 if __name__ == '__main__':
     main()
