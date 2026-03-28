@@ -563,7 +563,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             try {
                 // Call NLP API
-                const response = await fetch('http://localhost:5001/parse', {
+                const response = await fetch('/api/parse', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'
@@ -650,5 +650,173 @@ document.addEventListener('DOMContentLoaded', () => {
                 nlStatus.classList.add('hidden');
             }, 3000);
         }
+    }
+
+    // =========================================================================
+    // Building Identifier (CAE + CNN ensemble via classify_api on port 5002)
+    // =========================================================================
+    // Same origin as the map (port 8000); run.py proxies to classify_api on 5002
+    const CLASSIFY_API = '/api/classify';
+
+    const classifierToggle   = document.getElementById('classifier-toggle');
+    const classifierBody     = document.getElementById('classifier-body');
+    const classifierChevron  = document.getElementById('classifier-chevron');
+    const dropZone           = document.getElementById('drop-zone');
+    const imageInput         = document.getElementById('image-input');
+    const cameraInput        = document.getElementById('camera-input');
+    const cameraBtn          = document.getElementById('camera-btn');
+    const classifyBtn        = document.getElementById('classify-btn');
+    const classifyResult     = document.getElementById('classify-result');
+    const imagePreview       = document.getElementById('image-preview');
+    const imagePreviewCont   = document.getElementById('image-preview-container');
+    const dropPlaceholder    = document.getElementById('drop-placeholder');
+    const imageFilename      = document.getElementById('image-filename');
+
+    let selectedImageFile = null;
+
+    // --- Toggle panel open / closed ---
+    if (classifierToggle) {
+        classifierToggle.addEventListener('click', () => {
+            classifierBody.classList.toggle('hidden');
+            classifierChevron.classList.toggle('rotate-180');
+        });
+    }
+
+    // --- Show image preview once a file is selected ---
+    const handleFileSelected = (file) => {
+        if (!file || !file.type.startsWith('image/')) return;
+        selectedImageFile = file;
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            imagePreview.src = e.target.result;
+            imageFilename.textContent = file.name;
+            imagePreviewCont.classList.remove('hidden');
+            dropPlaceholder.classList.add('hidden');
+            classifyBtn.disabled = false;
+            classifyResult.classList.add('hidden');
+        };
+        reader.readAsDataURL(file);
+    };
+
+    // Click on drop zone → open file picker
+    if (dropZone) {
+        dropZone.addEventListener('click', () => imageInput.click());
+    }
+
+    // Camera / Take Photo button → open camera file input
+    if (cameraBtn) {
+        cameraBtn.addEventListener('click', (e) => {
+            e.stopPropagation(); // prevent dropZone click from also firing
+            cameraInput.click();
+        });
+    }
+
+    if (imageInput)  imageInput.addEventListener('change',  (e) => handleFileSelected(e.target.files[0]));
+    if (cameraInput) cameraInput.addEventListener('change', (e) => handleFileSelected(e.target.files[0]));
+
+    // Drag-and-drop
+    if (dropZone) {
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('border-brand-red', 'bg-red-50');
+        });
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('border-brand-red', 'bg-red-50');
+        });
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('border-brand-red', 'bg-red-50');
+            handleFileSelected(e.dataTransfer.files[0]);
+        });
+    }
+
+    // --- Identify Building ---
+    if (classifyBtn) {
+        classifyBtn.addEventListener('click', async () => {
+            if (!selectedImageFile) return;
+
+            // Loading state
+            classifyBtn.disabled = true;
+            classifyBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Identifying...';
+            classifyResult.classList.add('hidden');
+
+            const formData = new FormData();
+            formData.append('image', selectedImageFile);
+
+            try {
+                const response = await fetch(CLASSIFY_API, { method: 'POST', body: formData });
+
+                if (!response.ok) {
+                    throw new Error(`API error ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                if (data.valid) {
+                    // Build per-class confidence bars
+                    const sortedClasses = Object.entries(data.class_probabilities || {})
+                        .sort((a, b) => b[1] - a[1]);
+
+                    const barsHtml = sortedClasses.map(([cls, prob]) => {
+                        const pct = (prob * 100).toFixed(1);
+                        const isTop = cls === data.building;
+                        return `
+                            <div class="flex items-center gap-2 text-xs ${isTop ? 'font-semibold text-slate-800' : 'text-slate-500'}">
+                                <span class="w-36 truncate">${cls.replace(/_/g, ' ')}</span>
+                                <div class="flex-1 bg-slate-100 rounded-full h-1.5">
+                                    <div class="${isTop ? 'bg-green-500' : 'bg-slate-300'} h-1.5 rounded-full transition-all"
+                                         style="width:${pct}%"></div>
+                                </div>
+                                <span class="w-10 text-right">${pct}%</span>
+                            </div>`;
+                    }).join('');
+
+                    classifyResult.innerHTML = `
+                        <div class="bg-green-50 border border-green-200 rounded-xl p-3">
+                            <div class="flex items-center gap-2 mb-2">
+                                <i class="fa-solid fa-building-columns text-green-600 text-lg"></i>
+                                <span class="font-bold text-green-800 text-base">${data.building_display}</span>
+                                <span class="ml-auto text-xs font-semibold text-green-700 bg-green-200 px-2 py-0.5 rounded-full">
+                                    ${data.confidence_pct}
+                                </span>
+                            </div>
+                            <div class="space-y-1.5">${barsHtml}</div>
+                        </div>`;
+                } else {
+                    classifyResult.innerHTML = `
+                        <div class="bg-red-50 border border-red-200 rounded-xl p-3 flex items-start gap-2">
+                            <i class="fa-solid fa-triangle-exclamation text-red-500 mt-0.5 flex-shrink-0"></i>
+                            <div>
+                                <p class="font-semibold text-red-700 text-sm">Not a building image</p>
+                                <p class="text-xs text-red-500 mt-0.5">${data.reason}</p>
+                                ${data.anomaly_score !== undefined
+                                    ? `<p class="text-xs text-red-400 mt-1">
+                                           Anomaly score: ${data.anomaly_score.toFixed(4)}
+                                           (below ${data.anomaly_score < 0 ? "0" : "threshold"} = rejected)
+                                       </p>`
+                                    : ''}
+                            </div>
+                        </div>`;
+                }
+
+            } catch (err) {
+                classifyResult.innerHTML = `
+                    <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3 flex items-start gap-2">
+                        <i class="fa-solid fa-plug-circle-exclamation text-yellow-500 mt-0.5 flex-shrink-0"></i>
+                        <div>
+                            <p class="font-semibold text-yellow-700 text-sm">Classification API offline</p>
+                            <p class="text-xs text-yellow-600 mt-0.5">
+                                On the server, start classify_api (port 5002) and this map server
+                                (port 8000). Only port 8000 needs SSH forwarding.
+                            </p>
+                        </div>
+                    </div>`;
+            } finally {
+                classifyResult.classList.remove('hidden');
+                classifyBtn.disabled = false;
+                classifyBtn.innerHTML = '<i class="fa-solid fa-magnifying-glass"></i> Identify Building';
+            }
+        });
     }
 });

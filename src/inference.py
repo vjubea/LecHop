@@ -9,39 +9,58 @@ from sklearn.metrics import classification_report, confusion_matrix
 # Local application imports
 from config import CLASS_NAMES, DEVICE
 
-def display_final_results(val_accuracies, test_accuracies, all_labels, all_preds, class_names):
+def display_final_results(
+    val_accuracies,
+    test_accuracies,
+    all_labels,
+    all_preds,
+    class_names,
+    confusion_matrix_path: str | None = None,
+    matrix_title: str = "Aggregate Confusion Matrix (Overall Project Performance)",
+    show_plot: bool = False,
+):
     """
     Called by train.py after K-Fold completion.
     Provides statistical validation and the aggregate confusion matrix.
+    If confusion_matrix_path is None, saves to ./confusion_matrix.png (legacy).
     """
-    # 1. Statistical Summary (95% Confidence Interval)
     mean_test_acc = np.mean(test_accuracies)
     sem = stats.sem(test_accuracies)
-    # Using t-distribution for small sample size (k=5)
     ci_bound = sem * stats.t.ppf((1 + 0.95) / 2., len(test_accuracies) - 1)
 
-    print("\n" + "="*50)
-    print("🚀 FINAL CROSS-VALIDATION SUMMARY")
-    print("="*50)
+    print("\n" + "=" * 50)
+    print("FINAL CROSS-VALIDATION SUMMARY")
+    print("=" * 50)
     print(f"Mean Val Accuracy:  {np.mean(val_accuracies):.2%}")
     print(f"Mean Test Accuracy: {mean_test_acc:.2%} ± {ci_bound:.2%} (95% CI)")
-    print("="*50)
+    print("=" * 50)
 
-    # 2. Aggregate Confusion Matrix
+    out_path = confusion_matrix_path or "confusion_matrix.png"
     plt.figure(figsize=(10, 8))
     cm = confusion_matrix(all_labels, all_preds)
-    sns.heatmap(cm, annot=True, fmt='d', cmap='Blues', 
-                xticklabels=class_names, yticklabels=class_names)
-    plt.title("Aggregate Confusion Matrix (Overall Project Performance)")
+    sns.heatmap(
+        cm, annot=True, fmt="d", cmap="Blues",
+        xticklabels=class_names, yticklabels=class_names,
+    )
+    plt.title(matrix_title)
     plt.ylabel("Actual Building")
     plt.xlabel("Predicted Building")
-    plt.savefig("confusion_matrix.png", bbox_inches='tight')
-    print("✅ Confusion matrix saved to confusion_matrix.png")
-    plt.show()
+    plt.savefig(out_path, bbox_inches="tight")
+    print(f"Confusion matrix saved to {out_path}")
+    if show_plot:
+        plt.show()
+    else:
+        plt.close()
 
-    # 3. Detailed Report
     print("\nDetailed Classification Report:")
     print(classification_report(all_labels, all_preds, target_names=class_names))
+
+    return {
+        "mean_val_acc": float(np.mean(val_accuracies)),
+        "mean_test_acc": float(mean_test_acc),
+        "ci95_half_width": float(ci_bound),
+        "fold_test_accs": [float(x) for x in test_accuracies],
+    }
 
 # To be used for single-image inference in the future
 def predict_single_image(model, image_path, transform):

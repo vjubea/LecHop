@@ -1,5 +1,14 @@
+torch
+torchvision
 transformers
 datasets
-torch
 numpy
-torchcodec
+pyaudio
+scikit-learn
+seaborn
+matplotlib
+Pillow
+pillow-heif
+scipy
+flask
+flask-cors

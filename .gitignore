@@ -1,0 +1,28 @@
+# Virtual environment (never commit)
+.venv/
+venv/
+env/
+
+# Oxford-IIIT Pet download / cache (large; redownload via torchvision scripts)
+data/oxford-iiit-pet/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+
+# Generated logs (re-run produces new ones)
+logs/*.log
+training.log
+experiments/results/*.log
+
+# Leftover sweep checkpoints (full sweep deletes these; ignore any stragglers)
+models/sweep_tmp_*/
+
+# Optional: binary weights are large — use Git LFS or host elsewhere if needed
+# models/*.pth
+# models/*.pkl
+# models/*.npz
+# models/*.npy
