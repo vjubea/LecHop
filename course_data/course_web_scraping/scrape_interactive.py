@@ -43,6 +43,7 @@ def extract_course_data(html_content):
     current_section = None
     current_title = None
     current_schedule = None
+    current_link = ""
 
     # Process each row
     for row in rows:
@@ -61,6 +62,14 @@ def extract_course_data(html_content):
                 if course_code_pattern.match(cell_text):
                     # This is a course code cell
                     current_course = f"{course_match.group(1)} {course_match.group(2)}"
+                    
+                    # Extract the sub-page link for descriptions
+                    current_link = ""
+                    for a_tag in row.find_all('a', href=True):
+                        if 'bwysched.p_display_course_s' in a_tag['href']:
+                            current_link = "https://central.carleton.ca" + a_tag['href'] if a_tag['href'].startswith('/') else "https://central.carleton.ca/prod/" + a_tag['href']
+                            break
+
                     # Try to find section in the same row
                     if i + 1 < len(cells):
                         current_section = cells[i + 1].get_text(strip=True)
@@ -93,7 +102,9 @@ def extract_course_data(html_content):
                 'location': '',
                 'start_time': '',
                 'end_time': '',
-                'days': ''
+                'days': '',
+                'course_link': current_link,
+                'description': ''
             }
 
             # Extract building and room
@@ -168,6 +179,38 @@ def main():
         courses = extract_course_data(html_content)
         
         if courses:
+            import time
+            print(f"\nNavigating to individual course pages to extract descriptions for {len(courses)} courses...")
+            for i, course in enumerate(courses):
+                link = course.get('course_link', '')
+                if link:
+                    try:
+                        driver.get(link)
+                        time.sleep(0.5) # Polite delay to avoid firewall blocking
+                        detail_soup = BeautifulSoup(driver.page_source, 'html.parser')
+                        
+                        text_parts = [p.strip() for p in detail_soup.get_text(separator='|||').split('|||') if p.strip()]
+                        
+                        desc_idx = -1
+                        for idx, p in enumerate(text_parts):
+                            if p == "Course Description:":
+                                desc_idx = idx
+                                break
+                                
+                        if desc_idx != -1:
+                            desc_parts = []
+                            for part in text_parts[desc_idx+1:]:
+                                if part in ["Course Credit Value:", "Schedule Type:", "Status:", "Full Session Info:", "Section Information:", "Registration Term:"]:
+                                    break
+                                desc_parts.append(part)
+                            
+                            course['description'] = " ".join(desc_parts).replace('\n', ' ')
+                    except Exception as e:
+                        print(f"Error fetching description for {course['course_code']}: {e}")
+                
+                if (i+1) % 10 == 0 or (i+1) == len(courses):
+                    print(f"  Processed {i+1}/{len(courses)} descriptions...")
+
             # Create DataFrame
             df = pd.DataFrame(courses)
             
@@ -177,7 +220,7 @@ def main():
             
             # Show first few courses
             print("\nFirst 10 courses:")
-            display_cols = ['course_code', 'title', 'schedule', 'building', 'room', 'start_time', 'end_time', 'days']
+            display_cols = ['course_code', 'title', 'schedule', 'building', 'room', 'start_time', 'end_time', 'days', 'description']
             available_cols = [col for col in display_cols if col in df.columns]
             print(df[available_cols].head(10).to_string())
 
@@ -188,12 +231,17 @@ def main():
             print(f"\n✓ Saved to: {csv_filename}")
 
             # Also save a clean version without raw_data
-            clean_cols = ['course_code', 'title', 'schedule', 'building', 'room', 'location', 'start_time', 'end_time', 'days', 'section']
+            clean_cols = ['course_code', 'title', 'schedule', 'building', 'room', 'location', 'start_time', 'end_time', 'days', 'section', 'description', 'course_link']
             clean_cols = [col for col in clean_cols if col in df.columns]
             clean_df = df[clean_cols]
             clean_filename = f'carleton_courses_clean_{timestamp}.csv'
             clean_df.to_csv(clean_filename, index=False)
             print(f"✓ Saved clean version to: {clean_filename}")
+
+            # Also save clean version as JSON for app backend
+            json_filename = f'carleton_courses_clean_{timestamp}.json'
+            clean_df.to_json(json_filename, orient='records', indent=4)
+            print(f"✓ Saved JSON version to: {json_filename}")
             
             return df
         else:
