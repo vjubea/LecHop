@@ -1,5 +1,27 @@
-import gc
+"""
+ResNet50 Classifier Training Entry Point
+
+Run from the src/ directory:
+    python train_cnn.py
+
+What this does
+--------------
+1. Loads all Carleton building images and executes a Stratified 5-Fold 
+   Cross-Validation to handle class imbalances (e.g., the "Big 2" buildings).
+2. Performs a rigorous 3-way split for each fold: 
+   64% Train / 16% Val (early stopping) / 20% Blind Test.
+3. Trains the ResNet50 model using PyTorch AMP (Mixed Precision) for 1050 Ti 
+   optimization, applying differential learning rates and CosineAnnealingWarmRestarts.
+4. Uses Early Stopping (patience=15) monitored on clean validation loss, and 
+   tracks the "generalization gap" by comparing augmented vs. clean training accuracy.
+5. After each fold, reloads the best weights and evaluates against the 20% blind test set.
+6. Saves:
+       models/best_model_fold_*.pth  ← best weights for each of the 5 folds (for the Ensemble)
+       confusion_matrix.png          ← aggregate performance visualization across all folds
+"""
+
 import os
+import gc
 import numpy as np
 import torch
 import torch.nn as nn
@@ -8,13 +30,20 @@ from sklearn.model_selection import StratifiedKFold, train_test_split
 from torch.amp import GradScaler, autocast
 from torch.utils.data import DataLoader, Subset
 
-# Local application imports
-from data_loader import ApplyTransform, get_weighted_sampler
-from inference import display_final_results
-from config import BATCH_SIZE, NUM_WORKERS, CLASS_NAMES, MODEL_DIR, RANDOM_SEED, DEVICE
+# --- Local Application Imports ---
+from config import (
+    BATCH_SIZE, NUM_WORKERS, CLASS_NAMES, MODEL_DIR, 
+    RANDOM_SEED, DEVICE, DATA_DIR, K_FOLDS
+)
+from cnn_model import get_carleton_model
+from data_loader import (
+    ApplyTransform, get_weighted_sampler, prepare_carleton_dataloaders
+)
+from cnn_inference import display_final_results
 
-
-# --- 1. CORE TRAINING ENGINE ---
+# ------------------------------------------------------------------
+# Training loop
+# ------------------------------------------------------------------
 def train_model(
     model,
     train_loader,
@@ -126,7 +155,9 @@ def train_model(
     return model, history
 
 
-# --- 2. BLIND EVALUATION ---
+# ------------------------------------------------------------------
+# BLIND TEST EVALUATION
+# ------------------------------------------------------------------
 def evaluate_test_set(model, loader):
     """Evaluates the model on a completely unseen test subset."""
     model.eval()
@@ -144,7 +175,9 @@ def evaluate_test_set(model, loader):
     return acc, y_true, y_pred
 
 
-# --- 3. THE K-FOLD STRATEGY (3-WAY SPLIT) ---
+# ------------------------------------------------------------------
+# K-FOLD STRATEGY (3-WAY SPLIT) VALIDATION
+# ------------------------------------------------------------------
 def cross_validate_with_test(
     full_dataset,
     train_ts,
@@ -264,3 +297,38 @@ def cross_validate_with_test(
     stats_out["macro_f1"] = macro_f1
     stats_out["weighted_f1"] = weighted_f1
     return stats_out
+
+
+# ------------------------------------------------------------------
+# Entry point
+# ------------------------------------------------------------------
+if __name__ == "__main__":
+    # 1. Get the Full Dataset
+    full_dataset, train_aug, val_ts = prepare_carleton_dataloaders(DATA_DIR)
+    
+    # --- HEADER PRINT ---
+    print("\n" + "="*50)
+    print("--- CNN Training: Carleton Building Classifier ---")
+    print(f"Device : {DEVICE}")
+    print(f"Classes: {len(full_dataset.classes)} ({', '.join(full_dataset.classes[:3])}...)")
+    print(f"Folds  : {K_FOLDS} (Stratified 3-way split)")
+    print("="*50 + "\n")
+    
+    # 2. Define the Model "Factory"
+    # We pass the function itself (no parentheses) so the K-Fold loop 
+    # can create a fresh ResNet50 for every fold.
+    def model_factory():
+        return get_carleton_model(num_classes=len(full_dataset.classes))
+
+    # 3. Run the Master Strategy
+    # This will handle Train, Val, Test, Stats, and Confusion Matrices for all 5 folds.
+    print(f"--- Starting Carleton Building Recognition Training ({len(full_dataset)} Image Total) ---")
+    
+    cross_validate_with_test(
+        full_dataset=full_dataset,
+        train_ts=train_aug,
+        val_ts=val_ts,
+        model_fn=model_factory,
+        num_epochs=50,  # ceiling; early stopping (patience=15) will terminate each fold sooner
+        k_folds=K_FOLDS,
+    )

@@ -20,7 +20,6 @@ What this does
 """
 
 import gc
-import os
 import numpy as np
 import torch
 import torch.nn as nn
@@ -180,11 +179,14 @@ def compute_anomaly_threshold(
 # Entry point
 # ------------------------------------------------------------------
 if __name__ == "__main__":
-    torch.manual_seed(RANDOM_SEED)
 
+    torch.manual_seed(RANDOM_SEED) # TODO: remove
+    
+    print("\n" + "="*50)
     print("--- CAE Training: Carleton Building Anomaly Detector ---")
     print(f"Device : {DEVICE}")
     print(f"Latent : {LATENT_DIM}-d")
+    print("="*50 + "\n")
 
     train_aug, base_ts = get_cae_transforms()
 

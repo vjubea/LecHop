@@ -44,7 +44,7 @@ if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
 
 from config import CLASS_NAMES, DATA_DIR, DEVICE, K_FOLDS, MODEL_DIR, ROOT_DIR
-from model_builder import get_carleton_model
+from cnn_model import get_carleton_model
 
 DETECTOR_PATH   = os.path.join(MODEL_DIR, "anomaly_detector.pkl")
 SCALER_PATH     = os.path.join(MODEL_DIR, "anomaly_scaler.pkl")

@@ -5,7 +5,7 @@ from PIL import Image
 
 # Local application imports
 from config import DEVICE, CLASS_NAMES, K_FOLDS, MODEL_DIR, NUM_CLASSES, DATA_DIR
-from model_builder import get_carleton_model
+from cnn_model import get_carleton_model
 from data_loader import prepare_carleton_dataloaders
 
 def load_ensemble(num_folds=5):
