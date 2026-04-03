@@ -9,146 +9,151 @@ from sentence_transformers import SentenceTransformer
 from sklearn.metrics.pairwise import cosine_similarity
 import numpy as np
 import pandas as pd
+import re
 from datetime import datetime
 
 app = Flask(__name__)
 CORS(app)
 
-print("Loading AI Models... (This takes a few seconds)")
+print("Loading AI Models...")
 nlp = spacy.load("en_core_web_sm")
 embedder = SentenceTransformer('all-MiniLM-L6-v2')
 
+# The Building Dictionary for Voice Intents
+BUILDING_CONCEPTS = {
+    "LA": ["loeb building", "loeb a", "social sciences", "loeb"],
+    "SA": ["southam hall", "kailash mital theatre", "kailash mital theater", "southam"],
+    "TB": ["tory building", "registrar office", "tory"],
+    "PA": ["paterson hall", "languages", "paterson"],
+    "ML": ["macodrum library", "library", "books", "study", "quiet zone", "lib"],
+    "NN": ["nideyinàn", "unicentre", "university centre", "university center", "food court", "starbucks", "uc"],
+    "MC": ["minto centre", "minto center", "minto case", "engineering case", "minto"],
+    "ME": ["mackenzie building", "engineering", "trains", "mackenzie"],
+    "AA": ["architecture building", "design", "architecture"],
+    "HP": ["herzberg laboratories", "herzberg", "math building", "physics", "science"],
+    "AT": ["azrieli theatre", "azrieli theater", "lecture hall"],
+    "AP": ["azrieli pavilion"],
+    "DT": ["dunton tower", "tower", "tallest building", "dunton"],
+    "RB": ["richcraft hall", "river building", "journalism", "richcraft"],
+    "SC": ["steacie building", "chemistry", "steacie"],
+    "HS": ["health science", "health sciences building", "health"],
+    "NI": ["nicol building", "business school", "sprott", "nicol"],
+    "CB": ["canal building", "canal"], # NEW
+    "SP": ["st patrick", "st patrick's building", "st patrick's"] # NEW
+}
+
 print("Loading Course Schedule Data...")
 # Load the dynamic dataset from your web scraper
-csv_path = "course_data/carleton_courses_clean_20260225_114445.csv"
+fall_csv_path = "course_data/fall2025/carleton_courses_clean_20260329_111105.csv"
+winter_csv_path = "course_data/winter2026/carleton_courses_clean_20260329_110354.csv"
 try:
-    df = pd.read_csv(csv_path)
+    df1 = pd.read_csv(fall_csv_path)
+    df2 = pd.read_csv(winter_csv_path)
+    df = pd.concat([df1, df2], ignore_index=True)
     print(f"Loaded {len(df)} course sessions.")
 except Exception as e:
     print(f"Error loading CSV: {e}")
     df = pd.DataFrame()
 
-# We need unique courses to build our embedding matrix
 course_vectors = []
 unique_courses = []
+unique_df = df.drop_duplicates(subset=['course_code', 'title']).reset_index()
 
-if not df.empty:
-    # Drop duplicates so we only embed each course title once
-    unique_df = df.drop_duplicates(subset=['course_code', 'title']).reset_index()
+for index, row in unique_df.iterrows():
+    description = row.get('description', '')
+    concept_phrase = f"{row['title']} {description}".lower()
     
-    print("Indexing Course Concepts...")
-    for index, row in unique_df.iterrows():
-        # We embed the title and the course code together so either can be matched
-        concept_phrase = f"{row['course_code']} {row['title']}".lower()
-        unique_courses.append({
-            "course_code": row['course_code'],
-            "title": row['title']
-        })
-        course_vectors.append(embedder.encode(concept_phrase))
-    
-    course_matrix = np.array(course_vectors)
-    print("NLP API Ready! Indexed", len(unique_courses), "unique courses.")
-else:
-    print("WARNING: Starting without course data.")
+    unique_courses.append({"course_code": row['course_code'], "title": row['title']})
+    course_vectors.append(embedder.encode(concept_phrase))
+
+course_matrix = np.array(course_vectors)
+print("NLP API Ready! Both Interaction Methods Supported.")
 
 
-def extract_core_topic(user_input):
-    """Use Spacy to extract the core subject matter from the raw transcribed text."""
-    doc = nlp(user_input.lower())
-    
-    # Try to find a meaningful noun chunk first (e.g., 'data science', 'computer science')
-    chunks = [chunk.text for chunk in doc.noun_chunks 
-              if not chunk.root.is_stop and chunk.text not in ["i", "me", "course", "class", "something", "learning"]]
-    
-    if chunks:
-        # Return the longest/most descriptive noun chunk
-        return max(chunks, key=len)
-    
-    # Fallback to the most meaningful single word if no chunks found
-    for token in doc:
-        if not token.is_stop and not token.is_punct and token.pos_ in ["NOUN", "PROPN"]:
-            return token.text
-            
-    return user_input # Absolute fallback
+# --- HELPER FUNCTIONS ---
 
+def check_for_building_intent(text):
+    """Checks if the user is asking to scan a specific building, ignoring punctuation."""
+    # Whisper adds grammar. Strip periods, commas, and question marks for safe matching.
+    text_clean = re.sub(r'[.,?]', '', text.lower())
+    
+    for b_id, aliases in BUILDING_CONCEPTS.items():
+        for alias in aliases:
+            if alias in text_clean:
+                return b_id
+    return None
+
+def get_courses_by_building_name(full_name):
+    """Used by both Voice and CNN to lookup courses by a building's full name."""
+    building_courses = df[df['building'].str.contains(full_name, case=False, na=False)]
+    if building_courses.empty:
+        return []
+    return building_courses[['course_code', 'title', 'room', 'start_time', 'end_time']].to_dict('records')
+
+def extract_topic(text):
+    doc = nlp(text.lower())
+    chunks = [chunk.text for chunk in doc.noun_chunks if not chunk.root.is_stop]
+    return max(chunks, key=len) if chunks else text
 
 def get_best_course_match(topic_keyword):
-    """Find the best matching course for the extracted topic using semantic similarity."""
     if len(unique_courses) == 0:
-        return None, 0
-        
+        print("ERROR: Cannot match topic. The course database is empty.")
+        return None, 0.0
     topic_vec = embedder.encode(topic_keyword).reshape(1, -1)
     scores = cosine_similarity(topic_vec, course_matrix)[0]
-    
     best_idx = np.argmax(scores)
-    best_score = float(scores[best_idx]) # Convert from numpy float for JSON serialization
+    best_score = float(scores[best_idx])
     
-    # Threshold for matching: if the score is too low, we didn't find a good match
     if best_score > 0.35: 
         return unique_courses[best_idx], best_score
-        
     return None, best_score
 
 
-def lookup_course_location(course_code):
-    """Look up all active or upcoming instances of a course in the schedule DataFrame."""
-    # Filter the dataframe for the requested course
-    course_instances = df[df['course_code'] == course_code]
-    
-    if course_instances.empty:
-        return []
-        
-    locations = []
-    for _, row in course_instances.iterrows():
-        locations.append({
-            "type": row.get('schedule', 'Class'),
-            "building": row.get('building', 'Unknown'),
-            "room": row.get('room', 'Unknown'),
-            "start_time": row.get('start_time', 'Unknown'),
-            "days": row.get('days', 'Unknown')
-        })
-        
-    return locations
-
-
 @app.route('/parse', methods=['POST'])
-def parse_query():
+def parse_voice():
+    """Handles both 'Scan Building via Voice' and 'Course Topic Search'."""
     data = request.get_json()
-
     if not data or 'query' not in data:
-        return jsonify({"error": "Missing 'query' field in request"}), 400
-
+        return jsonify({"error": "Missing 'query'"}), 400
+        
     user_query = data['query']
     
-    # 1. Extract the intent
-    topic_keyword = extract_core_topic(user_query)
-    
-    # 2. Match intent to a course
-    matched_course, confidence_score = get_best_course_match(topic_keyword)
-    
-    if not matched_course:
-        return jsonify({
-            "error": "No matching courses found for your interest.",
-            "extracted_intent": topic_keyword,
-            "confidence": confidence_score
-        }), 404
+    # Method 1 Check: Did they say a building name?
+    target_building_id = check_for_building_intent(user_query)
+    if target_building_id:
+        mapping = {
+            "AT": "Azrieli Theatre", "TB": "Tory Building", "LA": "Loeb Building",
+            "HP": "Herzberg Laboratories", "MC": "Minto Centre", "NN": "Nideyinàn",
+            "ME": "Mackenzie Building", "DT": "Dunton Tower", "NI": "Nicol Building",
+            "ML": "MacOdrum Library", "SA": "Southam Hall", "PA": "Paterson Hall",
+            "RB": "Richcraft Hall", "SC": "Steacie Building", "HS": "Health Science Building",
+            "CB": "Canal Building", "SP": "St. Patrick's Building"
+        }
+        full_name = mapping.get(target_building_id, "Unknown")
+        courses_found = get_courses_by_building_name(full_name)
         
-    # 3. Resolve the physical location
-    locations = lookup_course_location(matched_course['course_code'])
-
-    response = {
-        "intent_extracted": topic_keyword,
-        "matched_course": matched_course,
-        "locations": locations,
-        "confidence": confidence_score
-    }
+        return jsonify({
+            "intent_type": "building_scan",
+            "building_name": full_name,
+            "courses_inside": courses_found
+        }), 200
+        
+    # Method 2 Check: If no building was named, find a course topic
+    topic_keyword = extract_topic(user_query)
+    matched_course, score = get_best_course_match(topic_keyword)
     
-    return jsonify(response), 200
+    if matched_course:
+        locations = df[df['course_code'] == matched_course['course_code']][['building', 'room', 'start_time']].to_dict('records')
+        return jsonify({
+            "intent_type": "course_hop",
+            "extracted_topic": topic_keyword,
+            "matched_course": matched_course,
+            "locations": locations,
+            "confidence": score
+        }), 200
+        
+    return jsonify({"error": "Could not understand the query or find a matching course."}), 404
 
-
-@app.route('/health', methods=['GET'])
-def health_check():
-    return jsonify({"status": "ok", "message": "Course Routing API is running"}), 200
 
 if __name__ == '__main__':
     print("\n🚀 Starting Course Routing API on http://localhost:5001")
