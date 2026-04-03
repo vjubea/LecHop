@@ -26,7 +26,7 @@ BUILDING_CONCEPTS = {
     "TB": ["tory building", "registrar office", "tory"],
     "PA": ["paterson hall", "languages", "paterson"],
     "ML": ["macodrum library", "library", "books", "study", "quiet zone", "lib"],
-    "NN": ["nideyinàn", "unicentre", "university centre", "university center", "food court", "starbucks", "uc"],
+    "NN": ["nideyinàn", "unicentre", "university centre", "university center", "food court", "starbucks"],
     "MC": ["minto centre", "minto center", "minto case", "engineering case", "minto"],
     "ME": ["mackenzie building", "engineering", "trains", "mackenzie"],
     "AA": ["architecture building", "design", "architecture"],
@@ -79,8 +79,20 @@ def check_for_building_intent(text):
     
     for b_id, aliases in BUILDING_CONCEPTS.items():
         for alias in aliases:
-            if alias in text_clean:
+            # The \b enforces "word boundaries" so 'uc' won't match inside 'introduction'
+            pattern = r'\b' + re.escape(alias) + r'\b'
+            
+            if re.search(pattern, text_clean):
                 return b_id
+    return None
+
+def check_for_course_code(text):
+    """Detects standard Carleton course codes (e.g., 'COMP 3000', 'sysc3303')."""
+    # Matches 4 letters, an optional space, and 4 digits
+    match = re.search(r'\b([A-Za-z]{4})\s*(\d{4})\b', text)
+    if match:
+        # Standardize the format to exactly match the CSV (e.g., "COMP 3000")
+        return f"{match.group(1).upper()} {match.group(2)}"
     return None
 
 def get_courses_by_building_name(full_name):
@@ -138,7 +150,25 @@ def parse_voice():
             "courses_inside": courses_found
         }), 200
         
-    # Method 2 Check: If no building was named, find a course topic
+    # Method 2 Check: Did they explicitly say a course code?
+    exact_course_code = check_for_course_code(user_query)
+    
+    if exact_course_code:
+        course_data = df[df['course_code'] == exact_course_code]
+        
+        if not course_data.empty:
+            title = course_data.iloc[0]['title']
+            locations = course_data[['building', 'room', 'start_time']].to_dict('records')
+            
+            return jsonify({
+                "intent_type": "course_hop",
+                "extracted_topic": exact_course_code,
+                "matched_course": {"course_code": exact_course_code, "title": title},
+                "locations": locations,
+                "confidence": 1.0 # 100% confidence because it's an exact regex match
+            }), 200
+            
+    # Method 3 Check: If no building and no exact course code, find a semantic topic
     topic_keyword = extract_topic(user_query)
     matched_course, score = get_best_course_match(topic_keyword)
     

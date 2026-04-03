@@ -4,8 +4,8 @@ import pyaudio
 import numpy as np
 import requests
 
-processor = WhisperProcessor.from_pretrained("openai/whisper-tiny")
-model = WhisperForConditionalGeneration.from_pretrained("openai/whisper-tiny")
+processor = WhisperProcessor.from_pretrained("./whisper-tiny-carleton-final")
+model = WhisperForConditionalGeneration.from_pretrained("./whisper-tiny-carleton-final")
 model.config.forced_decoder_ids = None
 
 def recordAudio():

@@ -1,0 +1,45 @@
+Nicol Building
+* "I'm heading to the Nicol Building to find that object-oriented software engineering class." 7
+* "Can you route me to Nicol for the lecture on abstract data types and algorithms?" 1
+* "I want to learn about programming paradigms, is there a session happening in the Nicol Building right now?" 20
+* "Take me to Nicol so I can sit in on the operating systems tutorial." 2
+* "Is the introduction to computer science two class still being held at the Nicol Building?" 12
+Herzberg Laboratories
+* "I want to explore computer game design, please direct me to Herzberg." 13
+* "Are there any introductory systems programming lectures in Herzberg Laboratories today?" 14
+* "Navigate to Herzberg so I can learn about hardware-accelerated real-time rendering." 15
+* "I'm looking for the Herzberg Building to join the computer science tutorial." 16
+* "Can you show me the way to Herzberg Laboratories for the game development lab?" 17
+Southam Hall
+* "I'd love to learn about deep learning and neural networks, route me to Southam Hall." 3
+* "Are there any lectures on bioinformatics and molecular biology over in Southam?" 18
+* "I need to get to Southam Hall to learn about social networking and overlay networks." 19
+* "Take me to Southam, I want to catch the seminar on eye-tracking in human-computer interaction." 8
+* "Please guide me to Southam Hall for the real-time games engine architecture class." 9
+Tory Building
+* "I want to know more about applied cryptography, point me towards the Tory Building." 10
+* "Can you navigate me to Tory so I can learn about internet security and privacy?" 4
+* "I'm interested in web applications and scripting languages, is that happening in the Tory Building?" 5
+* "Where in the Tory Building can I find the lecture on wireless networks and rogue attacks?" 6
+* "Route me to the Tory Building, I want to learn about compiler construction and lexical translators." 11
+
+    •    "I really want to dive into deep learning and neural networks."1
+    •    "Say a student wants to learn cybersecurity, where should they go?" 2
+    •    "Can you point me to a lecture on computer vision or image processing?"16
+    •    "I'd love to sit in on something covering system-level programming and memory management."3
+    •    "I wish to learn about game development and real-time rendering." 4
+    •    "Where can I find a class that covers object-oriented software development and design patterns?"8
+    •    "Are there any courses right now teaching applied cryptography and hash functions?"9
+    •    "Tell me where they teach database management systems and SQL."20
+    •    "I want to know more about routing, congestion control, and computer networks."17
+    •    "Is there a class happening on discrete structures or propositional logic?"18
+    •    "I am looking to learn about bioinformatics and molecular biology applications in computer science."10
+    •    "Take me to a lecture discussing divide-and-conquer algorithms and NP-completeness."11
+    •    "I'd like to explore alternative programming paradigms like functional and logic programming."12
+    •    "What building has a close on operating sys, has a class on operating system implementation and multitasking?"13
+    •    "I'm fascinated by graph algorithms and would love to hear a lecture on graph analytics."14
+    •    "Do you know where COMP 4107 is being taught today?" 15
+    •    "I want to sit in on a class about human-computer interaction and user interface design. Where should I go?"19
+    •    "I want to learn about the emerging field of data science." 5
+    •    "I'm looking for a session on compiler construction and lexical translators." 6
+    •    "Where can I learn the fundamentals of web applications and scripting languages?"7
