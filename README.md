@@ -171,16 +171,5 @@ All training scripts read paths from `src/config.py`.
 
 ---
 
-## Evaluation
 
-```bash
-# CAE evaluation tables and reconstruction-error histogram
-bash experiments/run_cae_report_tmux.sh
-# Results -> experiments/cae_results/tables_report.md
 
-# CNN sweep accuracy + confusion matrix plots
-.venv/bin/python experiments/plot_sweep_results.py
-```
-
-Pre-generated results are already present in `experiments/cae_results/`
-and `experiments/results/`.
