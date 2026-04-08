@@ -1,4 +1,4 @@
-# Carleton Campus Navigation Assistant
+# LecHop
 **COMP 4107 - Group 99**
 Anas Abushaikha
 Ansh Sachinkumar Arora
