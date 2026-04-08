@@ -1,6 +1,0 @@
-flask
-flask-cors
-spacy>=3.7.2
-sentence-transformers
-scikit-learn
-numpy>=1.26.2

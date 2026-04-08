@@ -25,8 +25,8 @@ class ApplyTransform(torch.utils.data.Dataset):
 def get_carleton_transforms(aug_preset: str = "strong"):
     """
     aug_preset:
-      'strong' — RandomResizedCrop, perspective, strong jitter (current default).
-      'weak'   — legacy-style: full-frame resize 224, mild rotation (ablation).
+      'strong' - RandomResizedCrop, perspective, strong jitter (current default).
+      'weak'   - legacy-style: full-frame resize 224, mild rotation (ablation).
     """
     norm = transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225])
 
@@ -69,7 +69,7 @@ def prepare_carleton_dataloaders(root_dir, aug_preset: str = "strong"):
     """
     train_aug, val_ts = get_carleton_transforms(aug_preset)
     full_dataset = datasets.ImageFolder(root=root_dir, transform=None)
-    print(f"✅ Dataset Loaded: {len(full_dataset)} images found in {len(full_dataset.classes)} classes (aug={aug_preset}).")
+    print(f"Dataset loaded: {len(full_dataset)} images found in {len(full_dataset.classes)} classes (aug={aug_preset}).")
     return full_dataset, train_aug, val_ts
 
 # --- 4. THE SAMPLER HELPER ---

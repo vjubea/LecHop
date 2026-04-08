@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Map - Carleton University</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            red: '#E11933', // Carleton Red
+                            dark: '#1a1a1a',
+                            light: '#f5f5f5',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Custom Overrides */
+        body,
+        html {
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        #map {
+            height: 100%;
+            width: 100%;
+            z-index: 0;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 font-sans text-slate-800">
+
+    <!-- Map Background -->
+    <div id="map" class="absolute inset-0"></div>
+
+    <!-- Floating Sidebar -->
+    <div class="absolute top-4 left-4 bottom-4 w-96 z-[1000] flex flex-col pointer-events-none">
+
+        <!-- Header / Search Block -->
+        <div class="glass-panel rounded-2xl p-5 mb-4 pointer-events-auto transition-all duration-300 hover:shadow-xl">
+            <div class="flex items-center gap-3 mb-4">
+                <img src="https://carleton.ca/campus-map/wp-content/themes/campus-map-2023/assets/img/cu-logo-red.svg"
+                    alt="Carleton Logo" class="h-8 w-auto">
+                <h1 class="text-xl font-bold text-slate-900 tracking-tight">Campus Map</h1>
+            </div>
+
+            <div class="relative">
+                <i class="fa-solid fa-search absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <input type="text" id="search-input"
+                    class="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent transition-all shadow-sm text-sm font-medium placeholder-slate-400"
+                    placeholder="Search buildings...">
+            </div>
+        </div>
+
+        <!-- Natural Language Input Block -->
+        <div class="glass-panel rounded-2xl p-5 mb-4 pointer-events-auto transition-all duration-300 hover:shadow-xl">
+            <div class="flex items-center gap-2 mb-4 text-slate-800">
+                <i class="fa-solid fa-comment-dots text-brand-red"></i>
+                <h2 class="text-lg font-bold">Ask Naturally</h2>
+            </div>
+
+            <div class="relative">
+                <i class="fa-solid fa-robot absolute left-4 top-4 text-slate-400"></i>
+                <textarea id="nl-input"
+                    class="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent transition-all shadow-sm text-sm font-medium placeholder-slate-400 resize-none"
+                    placeholder='Try: "from loeb to the gym" or "nicol to library through tunnels"' rows="2"></textarea>
+            </div>
+
+            <button id="nl-submit-btn"
+                class="w-full mt-3 bg-gradient-to-r from-brand-red to-red-600 text-white font-bold py-2.5 px-4 rounded-xl shadow-lg shadow-brand-red/30 hover:shadow-brand-red/50 transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Find Route
+            </button>
+
+            <div id="nl-status" class="mt-2 text-xs text-slate-500 text-center hidden"></div>
+        </div>
+
+        <!-- Voice Assistant Block -->
+        <div class="glass-panel rounded-2xl mb-4 pointer-events-auto transition-all duration-300 hover:shadow-xl overflow-hidden">
+            <!-- Collapsible header -->
+            <button id="voice-toggle" class="w-full flex items-center justify-between p-5 text-slate-800 hover:bg-slate-50 transition-colors">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-microphone text-brand-red"></i>
+                    <h2 class="text-lg font-bold">Voice Assistant</h2>
+                </div>
+                <i id="voice-chevron" class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-200"></i>
+            </button>
+
+            <!-- Body (collapsed by default) -->
+            <div id="voice-body" class="hidden px-5 pb-5">
+
+                <!-- Mic button -->
+                <div class="flex flex-col items-center mb-4">
+                    <button id="voice-mic-btn"
+                        class="w-16 h-16 rounded-full bg-gradient-to-br from-brand-red to-red-600 text-white shadow-lg shadow-brand-red/40 hover:shadow-brand-red/60 transition-all active:scale-95 flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-microphone"></i>
+                    </button>
+                    <!-- Recording indicator shown via JS (style.display) -->
+                    <div id="voice-recording-indicator" style="display:none;" class="mt-2 items-center gap-1.5 flex">
+                        <span class="w-2 h-2 rounded-full bg-red-500 animate-ping inline-block"></span>
+                        <span class="text-xs text-red-600 font-semibold">Recording…</span>
+                    </div>
+                    <p id="voice-hint" class="mt-2 text-xs text-slate-400 text-center">Tap to start talking</p>
+                </div>
+
+                <!-- Transcript card (shown after API returns) -->
+                <div id="voice-transcript-card" class="hidden mb-3">
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                        <div class="flex items-start justify-between gap-2 mb-1">
+                            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Heard</p>
+                            <span id="voice-confidence-badge" class="text-xs font-bold px-2 py-0.5 rounded-full"></span>
+                        </div>
+                        <p id="voice-transcript-text" class="text-sm font-medium text-slate-700 italic leading-snug"></p>
+                    </div>
+                </div>
+
+                <!-- Intent result card -->
+                <div id="voice-result" class="hidden"></div>
+
+                <!-- Navigate button (shown when a building destination is resolved) -->
+                <button id="voice-navigate-btn"
+                    class="hidden w-full mt-3 bg-gradient-to-r from-brand-red to-red-600 text-white font-bold py-2.5 px-4 rounded-xl shadow-lg shadow-brand-red/30 hover:shadow-brand-red/50 transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-location-arrow"></i> Navigate There
+                </button>
+
+                <div id="voice-status" class="mt-2 text-xs text-slate-500 text-center hidden"></div>
+            </div>
+        </div>
+
+        <!-- Building Identifier Block -->
+        <div class="glass-panel rounded-2xl mb-4 pointer-events-auto transition-all duration-300 hover:shadow-xl overflow-hidden">
+            <!-- Collapsible header -->
+            <button id="classifier-toggle" class="w-full flex items-center justify-between p-5 text-slate-800 hover:bg-slate-50 transition-colors">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-camera text-brand-red"></i>
+                    <h2 class="text-lg font-bold">Identify Building</h2>
+                </div>
+                <i id="classifier-chevron" class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-200"></i>
+            </button>
+
+            <!-- Body (collapsed by default) -->
+            <div id="classifier-body" class="hidden px-5 pb-5">
+                <!-- Drop / upload zone -->
+                <div id="drop-zone"
+                    class="border-2 border-dashed border-slate-300 rounded-xl p-4 text-center cursor-pointer hover:border-brand-red hover:bg-red-50 transition-all select-none">
+                    <input type="file" id="image-input" accept="image/*" class="hidden">
+                    <input type="file" id="camera-input" accept="image/*" capture="environment" class="hidden">
+
+                    <div id="drop-placeholder">
+                        <i class="fa-solid fa-cloud-arrow-up text-3xl text-slate-300 mb-2 block"></i>
+                        <p class="text-sm text-slate-500 font-medium">Drag &amp; drop or click to upload</p>
+                        <p class="text-xs text-slate-400 mt-1">JPG · PNG · WebP</p>
+                    </div>
+
+                    <div id="image-preview-container" class="hidden">
+                        <img id="image-preview" class="max-h-32 mx-auto rounded-lg object-cover" alt="Preview">
+                        <p id="image-filename" class="text-xs text-slate-400 mt-1 truncate"></p>
+                    </div>
+                </div>
+
+                <!-- Camera button (useful on mobile; on desktop just opens file picker) -->
+                <button id="camera-btn"
+                    class="w-full mt-2 py-2 px-4 rounded-xl border border-slate-200 text-slate-600 text-sm font-medium hover:bg-slate-50 flex items-center justify-center gap-2 transition-colors">
+                    <i class="fa-solid fa-camera"></i> Take Photo
+                </button>
+
+                <!-- Identify button -->
+                <button id="classify-btn"
+                    class="w-full mt-3 bg-gradient-to-r from-brand-red to-red-600 text-white font-bold py-2.5 px-4 rounded-xl shadow-lg shadow-brand-red/30 hover:shadow-brand-red/50 transition-all active:scale-[0.98] flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
+                    disabled>
+                    <i class="fa-solid fa-magnifying-glass"></i> Identify Building
+                </button>
+
+                <!-- Result card -->
+                <div id="classify-result" class="mt-3 hidden"></div>
+            </div>
+        </div>
+
+        <!-- Directions Block -->
+        <div
+            class="glass-panel rounded-2xl p-5 flex-1 flex flex-col overflow-hidden pointer-events-auto transition-all duration-300 hover:shadow-xl">
+            <div class="flex items-center gap-2 mb-4 text-slate-800">
+                <i class="fa-solid fa-diamond-turn-right text-brand-red"></i>
+                <h2 class="text-lg font-bold">Directions</h2>
+            </div>
+
+            <div class="space-y-4 flex-1 overflow-y-auto pr-1">
+                <!-- From -->
+                <div class="group">
+                    <label
+                        class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5 ml-1">From</label>
+                    <div class="relative">
+                        <i
+                            class="fa-regular fa-circle absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-red text-xs"></i>
+                        <select id="from-select"
+                            class="w-full pl-9 pr-8 py-2.5 bg-white border border-slate-200 rounded-lg appearance-none focus:outline-none focus:ring-2 focus:ring-brand-red/20 focus:border-brand-red transition-colors text-sm font-medium cursor-pointer hover:border-slate-300">
+                            <option value="">Select start location...</option>
+                        </select>
+                        <i
+                            class="fa-solid fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
+                    </div>
+                </div>
+
+                <!-- To -->
+                <div class="group">
+                    <label
+                        class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5 ml-1">To</label>
+                    <div class="relative">
+                        <i
+                            class="fa-solid fa-location-dot absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-red text-xs"></i>
+                        <select id="to-select"
+                            class="w-full pl-9 pr-8 py-2.5 bg-white border border-slate-200 rounded-lg appearance-none focus:outline-none focus:ring-2 focus:ring-brand-red/20 focus:border-brand-red transition-colors text-sm font-medium cursor-pointer hover:border-slate-300">
+                            <option value="">Select destination...</option>
+                        </select>
+                        <i
+                            class="fa-solid fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
+                    </div>
+                </div>
+
+                <!-- Options -->
+                <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 space-y-3">
+                    <!-- Route Type -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Route
+                            Type</label>
+                        <div class="flex gap-2">
+                            <label class="flex-1 cursor-pointer">
+                                <input type="radio" name="path-type" value="outdoor" checked class="peer sr-only">
+                                <div
+                                    class="flex items-center justify-center gap-2 py-2 px-3 rounded-lg border border-slate-200 bg-white text-slate-600 text-sm font-medium transition-all peer-checked:border-brand-red peer-checked:text-brand-red peer-checked:bg-red-50 hover:bg-slate-50">
+                                    <i class="fa-solid fa-sun"></i> Outdoor
+                                </div>
+                            </label>
+                            <label class="flex-1 cursor-pointer">
+                                <input type="radio" name="path-type" value="tunnel" class="peer sr-only">
+                                <div
+                                    class="flex items-center justify-center gap-2 py-2 px-3 rounded-lg border border-slate-200 bg-white text-slate-600 text-sm font-medium transition-all peer-checked:border-brand-red peer-checked:text-brand-red peer-checked:bg-red-50 hover:bg-slate-50">
+                                    <i class="fa-solid fa-dungeon"></i> Tunnel
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Time of Departure -->
+                    <div>
+                        <label
+                            class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Departure
+                            Time</label>
+                        <div class="flex gap-2">
+                            <select id="day-select"
+                                class="flex-1 py-2 px-3 rounded-lg border border-slate-200 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-red/20 focus:border-brand-red">
+                                <option value="0">Monday</option>
+                                <option value="1">Tuesday</option>
+                                <option value="2">Wednesday</option>
+                                <option value="3">Thursday</option>
+                                <option value="4">Friday</option>
+                            </select>
+                            <input type="text" id="time-input" placeholder="e.g. 10:00"
+                                class="flex-1 py-2 px-3 rounded-lg border border-slate-200 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-red/20 focus:border-brand-red">
+                        </div>
+                    </div>
+
+                    <!-- Accessibility -->
+                    <div>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="accessibility-toggle" class="peer sr-only">
+                            <div
+                                class="w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-brand-red/30 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-red relative">
+                            </div>
+                            <span class="text-sm font-medium text-slate-700">Accessibility friendly</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex gap-3">
+                    <button id="get-directions-btn"
+                        class="flex-1 bg-brand-red text-white font-bold py-3 px-4 rounded-xl shadow-lg shadow-brand-red/30 hover:bg-red-700 hover:shadow-brand-red/50 transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-location-arrow"></i> Go
+                    </button>
+
+
+
+                    <button id="clear-directions-btn"
+                        class="px-4 py-3 rounded-xl border border-slate-200 text-slate-600 font-semibold hover:bg-slate-50 hover:text-slate-800 transition-all active:scale-[0.98]">
+                        Clear
+                    </button>
+                </div>
+
+
+
+
+            </div>
+
+            <!-- Building List Container (Hidden by default or populated dynamically) -->
+            <div id="building-list" class="mt-4 pt-4 border-t border-slate-100 hidden empty:hidden">
+                <!-- Results go here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <!-- Custom JS -->
+    <script src="buildings.js"></script>
+    <script src="graph_data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

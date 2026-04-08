@@ -8,7 +8,7 @@ import torch
 # you run from project-group-99/ or project-group-99/src/.
 _SRC_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT_DIR = os.path.dirname(_SRC_DIR)
-DATA_DIR = os.path.join(ROOT_DIR, "img_data", "campus_images_top4")
+DATA_DIR = os.path.join(ROOT_DIR, "data", "campus_images")
 MODEL_DIR = os.path.join(ROOT_DIR, "models")
 
 # Ensure the models directory exists immediately
@@ -29,7 +29,7 @@ if os.path.exists(DATA_DIR):
 else:
     CLASS_NAMES = []
     NUM_CLASSES = 0
-    print(f"🚨 Warning: DATA_DIR not found at {DATA_DIR}")
+    print(f"WARNING: DATA_DIR not found at {DATA_DIR}")
 
 # ==========================================
 # 3. HYPERPARAMETERS & REPRODUCIBILITY

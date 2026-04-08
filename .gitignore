@@ -1,28 +1,27 @@
-# Virtual environment (never commit)
+# ── Virtual environment ─────────────────────────────────────────────────────
 .venv/
 venv/
 env/
-
-# Oxford-IIIT Pet download / cache (large; redownload via torchvision scripts)
+# ── Large binary datasets (images, audio - too large for git) ────────────────
 data/oxford-iiit-pet/
-
-# Python
+# ── Python artefacts ────────────────────────────────────────────────────────
 __pycache__/
 *.py[cod]
 *.pyo
 .pytest_cache/
 .mypy_cache/
-
-# Generated logs (re-run produces new ones)
+# ── Generated logs (re-running produces fresh ones) ─────────────────────────
 logs/*.log
-training.log
 experiments/results/*.log
-
-# Leftover sweep checkpoints (full sweep deletes these; ignore any stragglers)
+experiments/cae_results/run.log
+/tmp/carleton_*.log
+# ── Whisper intermediate training checkpoints (keep only -final) ────────────
+models/whisper-tiny-carleton/
+# ── Leftover sweep tmp checkpoints ──────────────────────────────────────────
 models/sweep_tmp_*/
-
-# Optional: binary weights are large — use Git LFS or host elsewhere if needed
-# models/*.pth
-# models/*.pkl
-# models/*.npz
-# models/*.npy
+# ── macOS clutter ───────────────────────────────────────────────────────────
+.DS_Store
+**/.DS_Store
+# ── Large binary model weights (use Git LFS or download separately) ─────────
+models/*.pth
+models/whisper-tiny-carleton-final/
