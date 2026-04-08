@@ -1,9 +1,10 @@
 # Carleton Campus Navigation Assistant
 **COMP 4107 - Group 99**
+Anas Abushaikha
+Ansh Sachinkumar Arora
+Vlad Jubea
 
-An intelligent campus navigation web application that combines building image
-classification, voice-driven NLP, course scheduling, and k-shortest-path
-routing on Carleton University's campus map.
+LecHop: A Prototype Project allowing students to explore their academic interests around campus!
 
 ---
 
