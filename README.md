@@ -1,10 +1,10 @@
 # LecHop
-**COMP 4107 - Group 99**
-Anas Abushaikha
-Ansh Sachinkumar Arora
-Vlad Jubea
 
 LecHop: A Prototype Project allowing students to explore their academic interests around campus!
+
+**COMP 4107 (Neural Networks), Carleton University, Winter 2026 · Group 99**
+
+**Team:** Anas Abushaikha · Ansh Sachinkumar Arora · Vlad Jubea
 
 ---
 

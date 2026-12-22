@@ -25,3 +25,6 @@ models/sweep_tmp_*/
 # ── Large binary model weights (use Git LFS or download separately) ─────────
 models/*.pth
 models/whisper-tiny-carleton-final/
+
+# Debug page dump written by data/courses/scrape_interactive.py (can contain a student session)
+course_page.html
